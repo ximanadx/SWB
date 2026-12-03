@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- prestamo-historial.html - Historial por usuario (Leer) | Módulo Préstamos -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial por usuario | Biblioteca</title>
+  <link rel="stylesheet" href="../public/css/estilos.css">
+</head>
+<body class="modulo-prestamos">
+
+  <!-- Encabezado y menú -->
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <a href="prestamos.html" class="logo"><span>Biblioteca</span> · Préstamos</a>
+      <nav>
+        <ul class="menu">
+          <li><a href="prestamos.html">Préstamos activos</a></li>
+          <li><a href="prestamo-nuevo.html">Nuevo préstamo</a></li>
+          <li><a href="prestamo-historial.html" class="activo">Historial por usuario</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido -->
+  <main class="contenido">
+    <p class="migas"><a href="prestamos.html">Préstamos</a> &rsaquo; Historial por usuario</p>
+
+    <div class="titulo-pagina">
+      <div>
+        <h1>Historial por usuario</h1>
+        <p class="subtitulo">Todos los préstamos que ha tenido un usuario</p>
+      </div>
+    </div>
+
+    <!-- Buscar usuario -->
+    <section class="tarjeta">
+      <form class="filtros" action="prestamo-historial.html" method="get">
+        <select name="id_usuario" required>
+          <option value="2" selected>Carlos Mendoza · 0912345678</option>
+          <option value="1">Ana Torres · 0934567890</option>
+          <option value="3">María Vera · 0923456789</option>
+          <option value="4">Luis Castro · 0956789012 (desactivado)</option>
+          <option value="5">Sofía Ramírez · 0945678901</option>
+        </select>
+        <button type="submit" class="boton">Consultar historial</button>
+      </form>
+
+      <!-- Datos del usuario -->
+      <table class="detalle">
+        <tr><th>Usuario</th><td>Carlos Mendoza</td></tr>
+        <tr><th>Cédula</th><td>0912345678</td></tr>
+        <tr><th>Estado</th><td><span class="estado estado-activo">Activo</span> (puede pedir préstamos)</td></tr>
+        <tr><th>Total de préstamos</th><td>5 (2 activos)</td></tr>
+      </table>
+
+      <!-- Historial -->
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Libro</th>
+              <th>Fecha préstamo</th>
+              <th>Fecha límite</th>
+              <th>Fecha devolución</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PR-0012</td>
+              <td>Cien años de soledad</td>
+              <td>20/11/2026</td>
+              <td>04/12/2026</td>
+              <td>—</td>
+              <td><span class="estado estado-activo">Activo</span></td>
+              <td><a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a></td>
+            </tr>
+            <tr>
+              <td>PR-0008</td>
+              <td>Huasipungo</td>
+              <td>27/11/2026</td>
+              <td>11/12/2026</td>
+              <td>—</td>
+              <td><span class="estado estado-activo">Activo</span></td>
+              <td><a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a></td>
+            </tr>
+            <tr>
+              <td>PR-0005</td>
+              <td>El principito</td>
+              <td>02/10/2026</td>
+              <td>16/10/2026</td>
+              <td>15/10/2026</td>
+              <td><span class="estado estado-devuelto">Devuelto</span></td>
+              <td><a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a></td>
+            </tr>
+            <tr>
+              <td>PR-0003</td>
+              <td>La ciudad y los perros</td>
+              <td>10/09/2026</td>
+              <td>24/09/2026</td>
+              <td>28/09/2026</td>
+              <td><span class="estado estado-devuelto">Devuelto</span></td>
+              <td><a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a></td>
+            </tr>
+            <tr>
+              <td>PR-0002</td>
+              <td>Don Quijote de la Mancha</td>
+              <td>05/09/2026</td>
+              <td>19/09/2026</td>
+              <td>—</td>
+              <td><span class="estado estado-anulado">Anulado</span></td>
+              <td><a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="acciones">
+      <a href="prestamo-nuevo.html" class="boton boton-crear">+ Nuevo préstamo para este usuario</a>
+      <a href="prestamos.html" class="boton boton-secundario">Volver a préstamos activos</a>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    Biblioteca &copy; 2026 · Módulo de Préstamos
+  </footer>
+
+</body>
+</html>

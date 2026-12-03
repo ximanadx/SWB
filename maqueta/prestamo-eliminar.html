@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- prestamo-eliminar.html - Anular préstamo (Eliminar) | Módulo Préstamos -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anular préstamo | Biblioteca</title>
+  <link rel="stylesheet" href="../public/css/estilos.css">
+</head>
+<body class="modulo-prestamos">
+
+  <!-- Encabezado y menú -->
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <a href="prestamos.html" class="logo"><span>Biblioteca</span> · Préstamos</a>
+      <nav>
+        <ul class="menu">
+          <li><a href="prestamos.html" class="activo">Préstamos activos</a></li>
+          <li><a href="prestamo-nuevo.html">Nuevo préstamo</a></li>
+          <li><a href="prestamo-historial.html">Historial por usuario</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido -->
+  <main class="contenido">
+    <p class="migas"><a href="prestamos.html">Préstamos</a> &rsaquo; <a href="prestamo-ver.html">PR-0012</a> &rsaquo; Anular</p>
+
+    <div class="titulo-pagina">
+      <div>
+        <h1>Anular préstamo</h1>
+        <p class="subtitulo">Usar solo si el préstamo se registró por error</p>
+      </div>
+    </div>
+
+    <section class="tarjeta formulario">
+      <div class="alerta alerta-peligro">
+        ¿Seguro que deseas anular el préstamo <strong>PR-0012</strong>?
+        El ejemplar volverá a quedar disponible en el stock.
+      </div>
+
+      <!-- Datos del préstamo -->
+      <table class="detalle">
+        <tr><th>Usuario</th><td>Carlos Mendoza · 0912345678</td></tr>
+        <tr><th>Libro</th><td>Cien años de soledad</td></tr>
+        <tr><th>Fecha préstamo</th><td>20/11/2026</td></tr>
+        <tr><th>Fecha límite</th><td>04/12/2026</td></tr>
+      </table>
+
+      <!-- Formulario de anulación -->
+      <form action="prestamos.html" method="get">
+        <input type="hidden" name="id_prestamo" value="12">
+        <div class="campo">
+          <label for="motivo">Motivo de la anulación</label>
+          <textarea id="motivo" name="motivo" rows="3" required placeholder="Ej.: se eligió el libro equivocado"></textarea>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="boton boton-eliminar">Sí, anular préstamo</button>
+          <a href="prestamo-ver.html" class="boton boton-secundario">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    Biblioteca &copy; 2026 · Módulo de Préstamos
+  </footer>
+
+</body>
+</html>

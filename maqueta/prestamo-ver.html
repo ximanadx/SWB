@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- prestamo-ver.html - Detalle del préstamo (Leer) | Módulo Préstamos -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del préstamo | Biblioteca</title>
+  <link rel="stylesheet" href="../public/css/estilos.css">
+</head>
+<body class="modulo-prestamos">
+
+  <!-- Encabezado y menú -->
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <a href="prestamos.html" class="logo"><span>Biblioteca</span> · Préstamos</a>
+      <nav>
+        <ul class="menu">
+          <li><a href="prestamos.html" class="activo">Préstamos activos</a></li>
+          <li><a href="prestamo-nuevo.html">Nuevo préstamo</a></li>
+          <li><a href="prestamo-historial.html">Historial por usuario</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido -->
+  <main class="contenido">
+    <p class="migas"><a href="prestamos.html">Préstamos</a> &rsaquo; Detalle</p>
+
+    <div class="titulo-pagina">
+      <div>
+        <h1>Préstamo PR-0012</h1>
+        <p class="subtitulo">Registrado el 20/11/2026</p>
+      </div>
+      <span class="estado estado-activo">Activo</span>
+    </div>
+
+    <div class="columnas">
+      <!-- Datos del préstamo -->
+      <section class="tarjeta">
+        <h2>Préstamo</h2>
+        <table class="detalle">
+          <tr><th>Código</th><td>PR-0012</td></tr>
+          <tr><th>Fecha de préstamo</th><td>20/11/2026</td></tr>
+          <tr><th>Fecha límite</th><td>04/12/2026</td></tr>
+          <tr><th>Días restantes</th><td>1 día</td></tr>
+          <tr><th>Registrado por</th><td>Bibliotecario: Pedro Salazar</td></tr>
+          <tr><th>Observaciones</th><td>Libro en buen estado.</td></tr>
+        </table>
+      </section>
+
+      <!-- Usuario y libro -->
+      <section class="tarjeta">
+        <h2>Usuario y libro</h2>
+        <table class="detalle">
+          <tr><th>Usuario</th><td>Carlos Mendoza</td></tr>
+          <tr><th>Cédula</th><td>0912345678</td></tr>
+          <tr><th>Estado usuario</th><td><span class="estado estado-activo">Activo</span></td></tr>
+          <tr><th>Libro</th><td>Cien años de soledad</td></tr>
+          <tr><th>Autor</th><td>Gabriel García Márquez</td></tr>
+          <tr><th>Ejemplares</th><td>3 disponibles de 5</td></tr>
+        </table>
+      </section>
+    </div>
+
+    <!-- Botones -->
+    <div class="acciones">
+      <a href="prestamo-editar.html" class="boton boton-editar">Editar</a>
+      <a href="prestamo-eliminar.html" class="boton boton-eliminar">Anular préstamo</a>
+      <a href="prestamo-historial.html" class="boton boton-secundario">Historial de este usuario</a>
+      <a href="prestamos.html" class="boton boton-secundario">Volver al listado</a>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    Biblioteca &copy; 2026 · Módulo de Préstamos
+  </footer>
+
+</body>
+</html>

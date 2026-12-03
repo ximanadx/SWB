@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- prestamo-nuevo.html - Registrar préstamo (Crear) | Módulo Préstamos -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo préstamo | Biblioteca</title>
+  <link rel="stylesheet" href="../public/css/estilos.css">
+</head>
+<body class="modulo-prestamos">
+
+  <!-- Encabezado y menú -->
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <a href="prestamos.html" class="logo"><span>Biblioteca</span> · Préstamos</a>
+      <nav>
+        <ul class="menu">
+          <li><a href="prestamos.html">Préstamos activos</a></li>
+          <li><a href="prestamo-nuevo.html" class="activo">Nuevo préstamo</a></li>
+          <li><a href="prestamo-historial.html">Historial por usuario</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido -->
+  <main class="contenido">
+    <p class="migas"><a href="prestamos.html">Préstamos</a> &rsaquo; Nuevo</p>
+
+    <div class="titulo-pagina">
+      <div>
+        <h1>Nuevo préstamo</h1>
+        <p class="subtitulo">Selecciona el usuario y el libro que se va a prestar</p>
+      </div>
+    </div>
+
+    <section class="tarjeta formulario">
+      <div class="alerta alerta-info">
+        Solo se puede prestar un libro si tiene <strong>ejemplares disponibles</strong>
+        y si el usuario está <strong>activo</strong>. Al guardar se descuenta un ejemplar del stock.
+      </div>
+
+      <!-- Formulario -->
+      <form action="prestamos.html" method="get">
+
+        <div class="grupo">
+          <h2>Datos del préstamo</h2>
+
+          <div class="campo">
+            <label for="usuario">Usuario</label>
+            <select id="usuario" name="id_usuario" required>
+              <option value="">Seleccione un usuario...</option>
+              <option value="1">Ana Torres · 0934567890</option>
+              <option value="2">Carlos Mendoza · 0912345678</option>
+              <option value="3">María Vera · 0923456789</option>
+              <option value="4" disabled>Luis Castro · 0956789012 (desactivado)</option>
+              <option value="5">Sofía Ramírez · 0945678901</option>
+            </select>
+            <p class="ayuda">Los usuarios desactivados aparecen bloqueados.</p>
+          </div>
+
+          <div class="campo">
+            <label for="libro">Libro</label>
+            <select id="libro" name="id_libro" required>
+              <option value="">Seleccione un libro...</option>
+              <option value="1">Cien años de soledad · G. García Márquez (3 disponibles)</option>
+              <option value="2" disabled>Don Quijote de la Mancha · M. de Cervantes (0 disponibles)</option>
+              <option value="3">El principito · A. de Saint-Exupéry (5 disponibles)</option>
+              <option value="4">Huasipungo · J. Icaza (1 disponible)</option>
+              <option value="5">La ciudad y los perros · M. Vargas Llosa (2 disponibles)</option>
+            </select>
+            <p class="ayuda">Los libros sin ejemplares disponibles no se pueden prestar.</p>
+          </div>
+        </div>
+
+        <div class="grupo">
+          <h2>Fechas</h2>
+          <div class="fila-formulario">
+            <div class="campo">
+              <label for="fecha_prestamo">Fecha de préstamo</label>
+              <input type="date" id="fecha_prestamo" name="fecha_prestamo" value="2026-12-03" required>
+            </div>
+            <div class="campo">
+              <label for="fecha_limite">Fecha límite de entrega</label>
+              <input type="date" id="fecha_limite" name="fecha_limite" value="2026-12-17" required>
+              <p class="ayuda">Por defecto, 14 días después del préstamo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="observacion">Observaciones</label>
+          <textarea id="observacion" name="observacion" rows="3" placeholder="Estado del libro al prestarlo, notas, etc."></textarea>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="boton boton-crear">Registrar préstamo</button>
+          <a href="prestamos.html" class="boton boton-secundario">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    Biblioteca &copy; 2026 · Módulo de Préstamos
+  </footer>
+
+</body>
+</html>
