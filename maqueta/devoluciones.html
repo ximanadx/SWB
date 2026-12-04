@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!--
+  Archivo: maqueta/devoluciones.html
+  Módulo: Devoluciones y Multas (Integrante N.º 4 - Nixon Jair Rodriguez Soledispa)
+  Propósito: Prototipo HTML para registrar devoluciones de préstamos, reflejar el cambio
+             de estado a 'Devuelto', indicar el reingreso (+1) al stock del libro, mostrar
+             el cálculo de días de retraso y multa, y listar devoluciones con acciones CRUD.
+  Nota: Maqueta estática para el Primer Parcial; la lógica dinámica se implementará en PHP.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devoluciones | Biblioteca</title>
+  <!-- Hoja de estilos compartida del proyecto (definida en /public/css/estilos.css) -->
+  <link rel="stylesheet" href="../public/css/estilos.css">
+</head>
+<body class="modulo-devoluciones">
+
+  <!-- =====================================================================
+       ENCABEZADO Y MENÚ DE NAVEGACIÓN PRINCIPAL
+       Permite navegar entre las vistas del módulo y hacia Préstamos.
+       ===================================================================== -->
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <!-- Identificador del sistema y módulo actual -->
+      <a href="devoluciones.html" class="logo"><span>Biblioteca</span> · Devoluciones y Multas</a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <!-- Clase "activo" indica la página en la que se encuentra el usuario -->
+          <li><a href="devoluciones.html" class="activo">Devoluciones</a></li>
+          <li><a href="multas.html">Multas y vencidos</a></li>
+          <li><a href="prestamos.html">Préstamos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       CONTENIDO PRINCIPAL DE LA VISTA DE DEVOLUCIONES
+       ===================================================================== -->
+  <main class="contenido">
+    <!-- Ruta de navegación secundaria (breadcrumb) -->
+    <p class="migas">Devoluciones y Multas &rsaquo; Devoluciones</p>
+
+    <!-- Encabezado de página y acceso rápido al formulario de registro -->
+    <div class="titulo-pagina">
+      <div>
+        <h1>Gestión de devoluciones</h1>
+        <p class="subtitulo">Registra la entrega de libros prestados, actualiza el stock y revisa el historial</p>
+      </div>
+      <!-- Acción principal: desplaza al formulario para registrar una devolución -->
+      <a href="#registrar-devolucion" class="boton boton-crear">+ Registrar devolución</a>
+    </div>
+
+    <!-- ===================================================================
+         TARJETAS DE RESUMEN (INDICADORES VISUALES DEL MÓDULO)
+         Muestran cifras de ejemplo para el prototipo del primer parcial.
+         =================================================================== -->
+    <section class="resumen" aria-label="Resumen de devoluciones">
+      <div class="tarjeta">
+        <p>Devoluciones registradas</p>
+        <p class="numero">4</p>
+      </div>
+      <div class="tarjeta vencidos">
+        <p>Devueltas con retraso</p>
+        <p class="numero">2</p>
+      </div>
+      <div class="tarjeta">
+        <p>Ejemplares reingresados al stock</p>
+        <p class="numero">4</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FORMULARIO DE REGISTRO DE DEVOLUCIÓN (PREPARADO PARA CRUD - CREAR)
+         Contempla: selección de préstamo, fecha de devolución, días de retraso,
+         multa calculada, observaciones y referencia a estado 'Devuelto' y stock +1.
+         =================================================================== -->
+    <section id="registrar-devolucion" class="tarjeta formulario" aria-label="Registrar devolución">
+      <!-- Aviso informativo sobre las reglas de negocio al registrar una devolución -->
+      <div class="alerta alerta-info">
+        Al registrar una devolución, el préstamo cambia a estado <strong>Devuelto</strong>, se suma <strong>+1 ejemplar</strong> al stock del libro y se calculan los días de retraso y multa si aplica.
+      </div>
+
+      <!-- action/method preparados para transición a PHP en el segundo parcial -->
+      <form action="devoluciones.html" method="get">
+        <div class="grupo">
+          <h2>Registrar devolución de préstamo</h2>
+
+          <!-- Fila 1: Préstamo a devolver y fecha efectiva de devolución -->
+          <div class="fila-formulario">
+            <div class="campo">
+              <label for="id_prestamo">Préstamo activo o vencido</label>
+              <select id="id_prestamo" name="id_prestamo" required>
+                <option value="">Seleccione un préstamo...</option>
+                <option value="11">PR-0011 · Maria Vera · El principito (Vence: 02/12/2026)</option>
+                <option value="10">PR-0010 · Ana Torres · Don Quijote de la Mancha (Vence: 29/11/2026)</option>
+                <option value="12">PR-0012 · Carlos Mendoza · Cien años de soledad (Vence: 04/12/2026)</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="fecha_devolucion">Fecha de devolución</label>
+              <input type="date" id="fecha_devolucion" name="fecha_devolucion" value="2026-12-03" required>
+            </div>
+          </div>
+
+          <!-- Fila 2: Campos informativos de días de retraso y multa correspondiente -->
+          <div class="fila-formulario">
+            <div class="campo">
+              <label for="dias_retraso">Días de retraso (calculado)</label>
+              <input type="text" id="dias_retraso" name="dias_retraso" value="1 día" readonly>
+            </div>
+
+            <div class="campo">
+              <label for="monto_multa">Multa correspondiente (calculada)</label>
+              <input type="text" id="monto_multa" name="monto_multa" value="$1.00" readonly>
+            </div>
+          </div>
+
+          <!-- Fila 3: Observaciones sobre el estado físico del libro o reingreso de stock -->
+          <div class="campo">
+            <label for="estado_libro">Estado físico del libro / Observaciones</label>
+            <textarea id="estado_libro" name="estado_libro" rows="2" placeholder="Ej.: Ejemplar en buen estado; se suma 1 al stock disponible"></textarea>
+          </div>
+
+          <p class="ayuda">La lógica de cálculo exacto, actualización de stock (+1) y cambio a estado Devuelto se conectará con PHP en el segundo parcial.</p>
+        </div>
+
+        <!-- Botones de envío y navegación hacia la vista de multas -->
+        <div class="acciones">
+          <button type="submit" class="boton boton-crear">Registrar devolución</button>
+          <a href="multas.html" class="boton boton-secundario">Ver multas generadas</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================================================================
+         FILTROS Y TABLA DE HISTORIAL DE DEVOLUCIONES (LEER / ACTUALIZAR / ELIMINAR)
+         =================================================================== -->
+    <section class="tarjeta" aria-label="Historial de devoluciones">
+      <!-- Formulario de búsqueda y filtrado por condición de entrega -->
+      <form class="filtros" action="devoluciones.html" method="get">
+        <input type="search" name="buscar" placeholder="Buscar por código, usuario, cédula o libro">
+        <select name="condicion">
+          <option value="">Todas las devoluciones</option>
+          <option value="a_tiempo">A tiempo (sin multa)</option>
+          <option value="con_retraso">Con retraso (con multa)</option>
+        </select>
+        <button type="submit" class="boton">Filtrar</button>
+      </form>
+
+      <!-- Contenedor responsivo para la tabla de registros de devolución -->
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Usuario</th>
+              <th>Libro</th>
+              <th>Fecha devolución</th>
+              <th>Stock</th>
+              <th>Multa</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Registro de ejemplo 1: devolución con retraso y multa asociada -->
+            <tr>
+              <td>DEV-0006</td>
+              <td>Ana Torres<br><small class="subtitulo">0934567890</small></td>
+              <td>Don Quijote de la Mancha</td>
+              <td>03/12/2026</td>
+              <td>+1 (Disp: 1)</td>
+              <td>$4.00</td>
+              <td><span class="estado estado-devuelto">Devuelto</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="multas.html" class="boton boton-ver boton-pequeno">Multa</a>
+                  <a href="#registrar-devolucion" class="boton boton-editar boton-pequeno">Editar</a>
+                  <a href="devoluciones.html" class="boton boton-eliminar boton-pequeno">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Registro de ejemplo 2: devolución a tiempo sin multa -->
+            <tr>
+              <td>DEV-0005</td>
+              <td>Carlos Mendoza<br><small class="subtitulo">0912345678</small></td>
+              <td>El principito</td>
+              <td>15/10/2026</td>
+              <td>+1 (Disp: 5)</td>
+              <td>$0.00</td>
+              <td><span class="estado estado-devuelto">Devuelto</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="multas.html" class="boton boton-ver boton-pequeno">Ver</a>
+                  <a href="#registrar-devolucion" class="boton boton-editar boton-pequeno">Editar</a>
+                  <a href="devoluciones.html" class="boton boton-eliminar boton-pequeno">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Controles de paginación del listado -->
+      <div class="paginacion">
+        <span>Mostrando 1 a 2 de 2 devoluciones</span>
+        <div class="acciones">
+          <a href="devoluciones.html" class="boton boton-secundario boton-pequeno">Anterior</a>
+          <a href="devoluciones.html" class="boton boton-secundario boton-pequeno">Siguiente</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PIE DE PÁGINA
+       ===================================================================== -->
+  <footer class="pie">
+    Biblioteca &copy; 2026 · Módulo de Devoluciones y Multas
+  </footer>
+
+</body>
+</html>
