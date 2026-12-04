@@ -458,16 +458,43 @@
 
 /* ------ Seccion css de Nixon Rodriguez (DEVOLUCIONES Y MULTAS) ------ */
 
-/* Campos de solo lectura (días de retraso y multa calculada en prototipo) */
-.modulo-prestamos .campo input[readonly] {
-  background-color: #f7f1c6;
-  color: #2b211c;
+/* Oculta los radio inputs usados para alternar pestañas */
+.modulo-devoluciones .tab-input {
+  display: none;
+}
+
+/* Estilo de las pestañas (Devoluciones / Multas y vencidos)[cite: 13, 14] */
+.modulo-devoluciones .tab-etiqueta {
+  display: inline-block;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
   font-weight: 600;
 }
 
-/* Ajuste para evitar que los botones de acción se compriman en pantallas ajustadas */
-.modulo-devoluciones .tabla .acciones {
-  flex-wrap: wrap;
+/* Oculta por defecto cada panel hasta que su pestaña esté seleccionada */
+.modulo-devoluciones .tab-panel {
+  display: none;
+  padding-top: 20px;
+}
+
+/* Marca visualmente la pestaña activa */
+.modulo-devoluciones #tab-devoluciones:checked ~ .tab-etiqueta[for="tab-devoluciones"],
+.modulo-devoluciones #tab-multas:checked ~ .tab-etiqueta[for="tab-multas"] {
+  border-bottom-color: currentColor;
+}
+
+/* Muestra únicamente el panel correspondiente a la pestaña marcada */
+.modulo-devoluciones #tab-devoluciones:checked ~ #panel-devoluciones,
+.modulo-devoluciones #tab-multas:checked ~ #panel-multas {
+  display: block;
+}
+
+/* Línea divisoria entre el formulario y la tabla dentro de la pestaña */
+.modulo-devoluciones .separador-seccion {
+  border: 0;
+  border-top: 1px solid #e2d7c6;
+  margin: 24px 0;
 }
 
 /* ------ Fin seccion (DEVOLUCIONES Y MULTAS) ------ */
