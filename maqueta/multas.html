@@ -13,14 +13,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Multas y préstamos vencidos | Biblioteca</title>
-  <!-- Estilos compartidos del proyecto -->
+  <!-- Hoja de estilos compartida del proyecto -->
   <link rel="stylesheet" href="../public/css/estilos.css">
 </head>
-<body class="modulo-devoluciones">
+<body class="modulo-prestamos modulo-devoluciones">
 
   <!-- =====================================================================
        ENCABEZADO Y MENÚ DE NAVEGACIÓN PRINCIPAL
-       Conecta las vistas del módulo de Devoluciones y Multas con Préstamos.
+       Conecta las vistas del módulo con Préstamos.
        ===================================================================== -->
   <header class="encabezado">
     <div class="encabezado-contenido">
@@ -28,7 +28,7 @@
       <nav aria-label="Navegación principal">
         <ul class="menu">
           <li><a href="devoluciones.html">Devoluciones</a></li>
-          <!-- Indica la vista activa actual -->
+          <!-- Clase "activo" indica la vista actual -->
           <li><a href="multas.html" class="activo">Multas y vencidos</a></li>
           <li><a href="prestamos.html">Préstamos</a></li>
         </ul>
@@ -40,10 +40,10 @@
        CONTENIDO PRINCIPAL: PRÉSTAMOS VENCIDOS Y GESTIÓN DE MULTAS
        ===================================================================== -->
   <main class="contenido">
-    <!-- Migas de pan para ubicar la navegación dentro del módulo -->
+    <!-- Ruta de navegación secundaria -->
     <p class="migas">Devoluciones y Multas &rsaquo; Multas y préstamos vencidos</p>
 
-    <!-- Cabecera de vista y acceso directo al registro de devoluciones -->
+    <!-- Cabecera de vista y acceso directo a registrar devolución -->
     <div class="titulo-pagina">
       <div>
         <h1>Préstamos vencidos y multas</h1>
@@ -53,7 +53,7 @@
     </div>
 
     <!-- ===================================================================
-         INDICADORES DE RESUMEN (DATOS DE EJEMPLO PARA LA MAQUETA)
+         TARJETAS DE RESUMEN DE VENCIMIENTOS Y MULTAS
          =================================================================== -->
     <section class="resumen" aria-label="Indicadores de vencimientos y multas">
       <div class="tarjeta vencidos">
@@ -72,15 +72,13 @@
 
     <!-- ===================================================================
          FILTROS Y LISTADO DE PRÉSTAMOS VENCIDOS Y MULTAS (CRUD)
-         Incluye búsqueda, filtro por estado y acción para marcar como pagada.
          =================================================================== -->
     <section class="tarjeta" aria-label="Listado de multas y préstamos vencidos">
-      <!-- Nota informativa sobre el flujo de cálculo y cancelación de multas -->
       <div class="alerta alerta-info">
         El monto de cada multa depende de los <strong>días de retraso</strong> sobre la fecha límite. Al usar <strong>Marcar pagada</strong> se simula el cambio de estado a <strong>Pagada</strong> (se conectará con PHP en el segundo parcial).
       </div>
 
-      <!-- Formulario de búsqueda y filtrado (GET preparado para PHP) -->
+      <!-- Formulario de búsqueda y filtrado -->
       <form class="filtros" action="multas.html" method="get">
         <input
           type="search"
@@ -96,7 +94,7 @@
         <button type="submit" class="boton">Buscar</button>
       </form>
 
-      <!-- Tabla principal de multas y préstamos vencidos -->
+      <!-- Tabla principal de préstamos vencidos y multas -->
       <div class="tabla-contenedor">
         <table class="tabla">
           <thead>
