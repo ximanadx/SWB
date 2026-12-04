@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!--
+  Archivo: maqueta/multas.html
+  Módulo: Devoluciones y Multas (Integrante N.º 4 - Nixon Jair Rodriguez Soledispa)
+  Propósito: Prototipo HTML para listar préstamos vencidos y multas por retraso,
+             visualizar días de retraso y montos, filtrar por estado (Pendiente / Pagada)
+             y dejar preparada la acción para marcar una multa como pagada junto con CRUD.
+  Nota: Maqueta estática del Primer Parcial; la lógica con PHP y base de datos
+        se implementará en el segundo parcial.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multas y préstamos vencidos | Biblioteca</title>
+  <!-- Estilos compartidos del proyecto -->
+  <link rel="stylesheet" href="../public/css/estilos.css">
+</head>
+<body class="modulo-devoluciones">
+
+  <!-- =====================================================================
+       ENCABEZADO Y MENÚ DE NAVEGACIÓN PRINCIPAL
+       Conecta las vistas del módulo de Devoluciones y Multas con Préstamos.
+       ===================================================================== -->
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <a href="devoluciones.html" class="logo"><span>Biblioteca</span> · Devoluciones y Multas</a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="devoluciones.html">Devoluciones</a></li>
+          <!-- Indica la vista activa actual -->
+          <li><a href="multas.html" class="activo">Multas y vencidos</a></li>
+          <li><a href="prestamos.html">Préstamos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       CONTENIDO PRINCIPAL: PRÉSTAMOS VENCIDOS Y GESTIÓN DE MULTAS
+       ===================================================================== -->
+  <main class="contenido">
+    <!-- Migas de pan para ubicar la navegación dentro del módulo -->
+    <p class="migas">Devoluciones y Multas &rsaquo; Multas y préstamos vencidos</p>
+
+    <!-- Cabecera de vista y acceso directo al registro de devoluciones -->
+    <div class="titulo-pagina">
+      <div>
+        <h1>Préstamos vencidos y multas</h1>
+        <p class="subtitulo">Consulta préstamos vencidos, días de retraso, montos y estado de pago de multas</p>
+      </div>
+      <a href="devoluciones.html#registrar-devolucion" class="boton boton-crear">+ Registrar devolución</a>
+    </div>
+
+    <!-- ===================================================================
+         INDICADORES DE RESUMEN (DATOS DE EJEMPLO PARA LA MAQUETA)
+         =================================================================== -->
+    <section class="resumen" aria-label="Indicadores de vencimientos y multas">
+      <div class="tarjeta vencidos">
+        <p>Préstamos vencidos</p>
+        <p class="numero">2</p>
+      </div>
+      <div class="tarjeta vencidos">
+        <p>Multas pendientes</p>
+        <p class="numero">2</p>
+      </div>
+      <div class="tarjeta">
+        <p>Multas pagadas</p>
+        <p class="numero">1</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FILTROS Y LISTADO DE PRÉSTAMOS VENCIDOS Y MULTAS (CRUD)
+         Incluye búsqueda, filtro por estado y acción para marcar como pagada.
+         =================================================================== -->
+    <section class="tarjeta" aria-label="Listado de multas y préstamos vencidos">
+      <!-- Nota informativa sobre el flujo de cálculo y cancelación de multas -->
+      <div class="alerta alerta-info">
+        El monto de cada multa depende de los <strong>días de retraso</strong> sobre la fecha límite. Al usar <strong>Marcar pagada</strong> se simula el cambio de estado a <strong>Pagada</strong> (se conectará con PHP en el segundo parcial).
+      </div>
+
+      <!-- Formulario de búsqueda y filtrado (GET preparado para PHP) -->
+      <form class="filtros" action="multas.html" method="get">
+        <input
+          type="search"
+          name="buscar"
+          aria-label="Buscar multa o préstamo"
+          placeholder="Buscar por código, usuario, cédula o libro"
+        >
+        <select name="estado_multa" aria-label="Filtrar por estado de multa">
+          <option value="">Todos los estados</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="pagada">Pagada</option>
+        </select>
+        <button type="submit" class="boton">Buscar</button>
+      </form>
+
+      <!-- Tabla principal de multas y préstamos vencidos -->
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th scope="col">Multa / Préstamo</th>
+              <th scope="col">Usuario</th>
+              <th scope="col">Libro</th>
+              <th scope="col">Días retraso</th>
+              <th scope="col">Monto</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Multa pendiente 1: permite marcar como pagada, ver devolución o eliminar -->
+            <tr data-multa="MUL-0004" data-estado="pendiente">
+              <td>MUL-0004<br><small class="subtitulo">Préstamo PR-0011</small></td>
+              <td>Maria Vera<br><small class="subtitulo">0923456789</small></td>
+              <td>El principito</td>
+              <td>1 día</td>
+              <td>$1.00</td>
+              <td><span class="estado estado-vencido">Pendiente</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="multas.html" class="boton boton-crear boton-pequeno">Marcar pagada</a>
+                  <a href="devoluciones.html" class="boton boton-ver boton-pequeno">Devolución</a>
+                  <a href="multas.html" class="boton boton-eliminar boton-pequeno">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Multa pendiente 2 -->
+            <tr data-multa="MUL-0003" data-estado="pendiente">
+              <td>MUL-0003<br><small class="subtitulo">Préstamo PR-0010</small></td>
+              <td>Ana Torres<br><small class="subtitulo">0934567890</small></td>
+              <td>Don Quijote de la Mancha</td>
+              <td>4 días</td>
+              <td>$4.00</td>
+              <td><span class="estado estado-vencido">Pendiente</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="multas.html" class="boton boton-crear boton-pequeno">Marcar pagada</a>
+                  <a href="devoluciones.html" class="boton boton-ver boton-pequeno">Devolución</a>
+                  <a href="multas.html" class="boton boton-eliminar boton-pequeno">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Multa ya pagada: permite consultar devolución o editar registro -->
+            <tr data-multa="MUL-0002" data-estado="pagada">
+              <td>MUL-0002<br><small class="subtitulo">Préstamo PR-0005</small></td>
+              <td>Carlos Mendoza<br><small class="subtitulo">0912345678</small></td>
+              <td>El principito</td>
+              <td>2 días</td>
+              <td>$2.00</td>
+              <td><span class="estado estado-devuelto">Pagada</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="devoluciones.html" class="boton boton-ver boton-pequeno">Ver</a>
+                  <a href="multas.html" class="boton boton-editar boton-pequeno">Editar</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Paginación del listado -->
+      <div class="paginacion">
+        <span>Mostrando 1 a 3 de 3 multas</span>
+        <div class="acciones">
+          <a href="multas.html" class="boton boton-secundario boton-pequeno">Anterior</a>
+          <a href="multas.html" class="boton boton-secundario boton-pequeno">Siguiente</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         REGLAS DEL MÓDULO (RESUMEN DE CÁLCULO, STOCK Y ESTADOS)
+         =================================================================== -->
+    <section class="tarjeta" aria-label="Reglas del módulo de devoluciones y multas">
+      <h2>Reglas funcionales del módulo</h2>
+      <table class="detalle">
+        <tr>
+          <th scope="row">Cálculo de multa</th>
+          <td>Días de retraso posteriores a la fecha límite multiplicados por la tarifa diaria ($1.00/día)</td>
+        </tr>
+        <tr>
+          <th scope="row">Registro de devolución</th>
+          <td>Actualiza el préstamo a <strong>Devuelto</strong> y suma <strong>+1 ejemplar</strong> al stock del libro</td>
+        </tr>
+        <tr>
+          <th scope="row">Estado de multa</th>
+          <td>Cambia de <strong>Pendiente</strong> a <strong>Pagada</strong> al confirmar el pago</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PIE DE PÁGINA
+       ===================================================================== -->
+  <footer class="pie">
+    Biblioteca &copy; 2026 · Módulo de Devoluciones y Multas
+  </footer>
+
+</body>
+</html>
