@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!-- prestamos.html - Listado de préstamos (Leer) | Módulo Préstamos -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Préstamos activos | Biblioteca</title>
+  <link rel="stylesheet" href="../public/css/estilos.css">
+</head>
+<body class="modulo-prestamos">
+
+  <!-- Encabezado y menú -->
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <a href="prestamos.html" class="logo"><span>Biblioteca</span> · Préstamos</a>
+      <nav>
+        <ul class="menu">
+          <li><a href="prestamos.html" class="activo">Préstamos activos</a></li>
+          <li><a href="prestamo-nuevo.html">Nuevo préstamo</a></li>
+          <li><a href="prestamo-historial.html">Historial por usuario</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido -->
+  <main class="contenido">
+    <p class="migas">Préstamos &rsaquo; Activos</p>
+
+    <div class="titulo-pagina">
+      <div>
+        <h1>Préstamos activos</h1>
+        <p class="subtitulo">Libros que están prestados en este momento</p>
+      </div>
+      <a href="prestamo-nuevo.html" class="boton boton-crear">+ Nuevo préstamo</a>
+    </div>
+
+    <!-- Totales -->
+    <section class="resumen">
+      <div class="tarjeta">
+        <p>Activos (dentro del plazo)</p>
+        <p class="numero">3</p>
+      </div>
+      <div class="tarjeta vencidos">
+        <p>Vencidos (pasaron la fecha límite)</p>
+        <p class="numero">2</p>
+      </div>
+      <div class="tarjeta">
+        <p>Préstamos en noviembre</p>
+        <p class="numero">5</p>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <!-- Búsqueda -->
+      <form class="filtros" action="prestamos.html" method="get">
+        <input type="search" name="buscar" placeholder="Buscar por usuario, cédula o libro">
+        <select name="estado">
+          <option value="">Activos y vencidos</option>
+          <option>Activo</option>
+          <option>Vencido</option>
+        </select>
+        <button type="submit" class="boton">Buscar</button>
+      </form>
+
+      <!-- Tabla de préstamos -->
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Usuario</th>
+              <th>Libro</th>
+              <th>Fecha préstamo</th>
+              <th>Fecha límite</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PR-0012</td>
+              <td>Carlos Mendoza<br><small class="subtitulo">0912345678</small></td>
+              <td>Cien años de soledad</td>
+              <td>20/11/2026</td>
+              <td>04/12/2026</td>
+              <td><span class="estado estado-activo">Activo</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>PR-0011</td>
+              <td>María Vera<br><small class="subtitulo">0923456789</small></td>
+              <td>El principito</td>
+              <td>18/11/2026</td>
+              <td>02/12/2026</td>
+              <td><span class="estado estado-vencido">Vencido</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>PR-0010</td>
+              <td>Ana Torres<br><small class="subtitulo">0934567890</small></td>
+              <td>Don Quijote de la Mancha</td>
+              <td>15/11/2026</td>
+              <td>29/11/2026</td>
+              <td><span class="estado estado-vencido">Vencido</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>PR-0009</td>
+              <td>Sofía Ramírez<br><small class="subtitulo">0945678901</small></td>
+              <td>La ciudad y los perros</td>
+              <td>25/11/2026</td>
+              <td>09/12/2026</td>
+              <td><span class="estado estado-activo">Activo</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>PR-0008</td>
+              <td>Carlos Mendoza<br><small class="subtitulo">0912345678</small></td>
+              <td>Huasipungo</td>
+              <td>27/11/2026</td>
+              <td>11/12/2026</td>
+              <td><span class="estado estado-activo">Activo</span></td>
+              <td>
+                <div class="acciones">
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="paginacion">
+        <span>Mostrando 1 a 5 de 5 préstamos</span>
+        <div class="acciones">
+          <a href="prestamos.html" class="boton boton-secundario boton-pequeno">Anterior</a>
+          <a href="prestamos.html" class="boton boton-secundario boton-pequeno">Siguiente</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    Biblioteca &copy; 2026 · Módulo de Préstamos
+  </footer>
+
+</body>
+</html>
