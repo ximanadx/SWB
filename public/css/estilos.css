@@ -455,3 +455,19 @@
 }
 
 /* ===== Fin seccion (PRESTAMOS) ===== */
+
+/* ------ Seccion css de Nixon Rodriguez (DEVOLUCIONES Y MULTAS) ------ */
+
+/* Campos de solo lectura (días de retraso y multa calculada en prototipo) */
+.modulo-prestamos .campo input[readonly] {
+  background-color: #f7f1c6;
+  color: #2b211c;
+  font-weight: 600;
+}
+
+/* Ajuste para evitar que los botones de acción se compriman en pantallas ajustadas */
+.modulo-devoluciones .tabla .acciones {
+  flex-wrap: wrap;
+}
+
+/* ------ Fin seccion (DEVOLUCIONES Y MULTAS) ------ */
