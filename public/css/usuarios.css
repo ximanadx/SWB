@@ -1,0 +1,300 @@
+/* ===================================
+   Estilos en general del modulo
+   ===================================*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f3f5f8;
+    color: #2d3748;
+    line-height: 1.5;
+}
+
+/* --------------------------------------
+   Para la barra de navegacion
+   -------------------------------------- */
+.navbar {
+    background-color: #2c4a6e;
+    color: #ffffff;
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.navbar .logo h2 {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+.navbar .menu {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.navbar .menu a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    transition: background-color 0.2s;
+}
+
+.navbar .menu a:hover,
+.navbar .menu a.activo {
+    background-color: #3d6391;
+    color: #ffffff;
+}
+
+.navbar .menu a.btn-salir {
+    background-color: #c53030;
+    color: #ffffff;
+    margin-left: 8px;
+}
+
+.navbar .menu a.btn-salir:hover {
+    background-color: #9b2c2c;
+}
+
+/* ---------------------------------------------------
+   esta parte es el contenedor y cabecera del modulo
+  ---------------------------------------------------- */
+.contenedor {
+    max-width: 1120px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.cabecera-modulo {
+    margin-bottom: 20px;
+}
+
+.cabecera-modulo h1 {
+    font-size: 1.65rem;
+    color: #1a365d;
+}
+
+.cabecera-modulo p {
+    color: #5a6778;
+    font-size: 0.95rem;
+}
+
+/* ==================
+   sistema de tabs
+   ==================*/
+.tabs-contenedor input[type="radio"] {
+    display: none;
+}
+
+.tabs-botones {
+    display: flex;
+    gap: 8px;
+    margin-bottom: -1px;
+}
+
+.tab-label {
+    padding: 11px 22px;
+    background-color: #dfe6ee;
+    color: #4a5568;
+    font-weight: 600;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    border: 1px solid #cbd5e0;
+    border-bottom: none;
+    transition: background-color 0.2s;
+}
+
+.tab-label:hover {
+    background-color: #cfd9e6;
+}
+
+/* Ocultar paneles por defecto */
+.panel-tab {
+    display: none;
+}
+
+/* Mostrar pestaña activa y resaltar su botón */
+#tab-usuarios:checked ~ .tabs-botones label[for="tab-usuarios"],
+#tab-roles:checked ~ .tabs-botones label[for="tab-roles"] {
+    background-color: #ffffff;
+    color: #2c4a6e;
+    border-top: 3px solid #2c4a6e;
+}
+
+#tab-usuarios:checked ~ .tabs-contenido #contenido-usuarios,
+#tab-roles:checked ~ .tabs-contenido #contenido-roles {
+    display: block;
+}
+
+/* ==========================
+   Tarjetas y formularios
+   ========================== */
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e0;
+    border-radius: 0 8px 8px 8px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta + .tarjeta {
+    border-radius: 8px;
+}
+
+.tarjeta h3 {
+    color: #2c4a6e;
+    margin-bottom: 16px;
+    font-size: 1.15rem;
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 8px;
+}
+
+.formulario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #4a5568;
+}
+
+.campo input,
+.campo select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 0.94rem;
+    background-color: #f8fafc;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #3182ce;
+    background-color: #ffffff;
+}
+
+/* ==========================
+   Parte de botones
+   ==========================*/
+.acciones-form {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.btn-primario {
+    background-color: #2b6cb0;
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background-color: #2c5282;
+}
+
+.btn-secundario {
+    background-color: #e2e8f0;
+    color: #2d3748;
+}
+
+.btn-secundario:hover {
+    background-color: #cbd5e0;
+}
+
+.btn-buscar {
+    background-color: #38a169;
+    color: #ffffff;
+}
+
+.btn-buscar:hover {
+    background-color: #2f855a;
+}
+
+/* =========================================
+   El buscador y las tablas crud
+  ========================================= */
+.barra-busqueda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.barra-busqueda h3 {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.grupo-buscar {
+    display: flex;
+    gap: 8px;
+}
+
+.grupo-buscar input {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    min-width: 230px;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+thead {
+    background-color: #edf2f7;
+    color: #2d3748;
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-vacia {
+    text-align: center;
+    color: #718096;
+    font-style: italic;
+    padding: 24px;
+}
