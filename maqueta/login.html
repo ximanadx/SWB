@@ -1,1 +1,81 @@
 <!-- Todos los recursos y trabajos deben ir comentados -->
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWB - Iniciar sesión</title>
+    <link rel="stylesheet" href="../public/css/login.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="contenedor"> 
+        <div class="contenedorForm">
+            <form class="signin" action="dashboard.html">
+                <h2>Iniciar sesión</h2>
+                <div class="social-networks">
+                    <i class="fab fa-linkedin-in"></i>
+                    <i class="fab fa-github"></i>
+                </div>
+                <span>Use su correo y contraseña</span>
+                <div class="contenedorInput">
+                    <i class="fas fa-envelope"></i>
+                    <input type="text" placeholder="Email">
+                </div>
+                <div class="contenedorInput">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Contraseña">
+                </div>
+                <a href="#">¿Olvidaste tu contraseña?</a>
+                <button type="submit" class="btn btn-primary mb-3">Iniciar sesión</button>
+            </form>
+        </div>
+
+        <div class="contenedorForm">
+            <form class="signup">
+                <h2>Registrarse</h2>
+                <div class="social-networks">
+                    <i class="fab fa-linkedin-in"></i>
+                    <i class="fab fa-github"></i>
+                </div>
+                <span>Use su correo para registrarse</span>
+                <div class="contenedorInput">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Nombre">
+                </div>
+                <div class="contenedorInput">
+                    <i class="fas fa-envelope"></i>
+                    <input type="text" placeholder="Email">
+                </div>
+                <div class="contenedorInput">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Contraseña">
+                </div>
+                <button type="submit" class="btn btn-secondary mb-3">Registrarse</button>
+            </form>
+        </div>
+
+        <div class="contenedorBienvenida">
+            <div class="bienvenida-signup bienvenida">
+                <h3>¡Bienvenido!</h3>
+                <p>Registrese con sus datos personales para continuar y usar las funciones del sitio</p>
+                <button id="btn-signup" class="button">Registrarse</button>
+            </div>
+
+            <div class="bienvenida-signin bienvenida">
+                <h3>Hola!</h3>
+                <p>Ingrese sus datos credenciales para usar las funciones del sitio</p>
+                <button id="btn-signin" class="button">Iniciar sesión</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../public/js/login.js"></script>
+
+</body>
+</html>

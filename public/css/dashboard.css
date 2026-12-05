@@ -4,7 +4,6 @@
     box-sizing: border-box;
     font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-
 body{
     background: #f4f7fc;
     min-height: 100vh;
@@ -31,7 +30,7 @@ body{
 }
 
 .navbar-brand i{
-    color: #f0c27f;
+    color: #ffffff;
     margin-right: 10px;
 }
 
@@ -61,7 +60,7 @@ body{
 }
 
 .search-form button{
-    background: #f0c27f;
+    background: white;
     border: none;
     color: #0b1a2e;
     padding: 6px 16px;
@@ -72,7 +71,7 @@ body{
 }
 
 .search-form button:hover{
-    background: #e6b067;
+    background: #a0b8cf;
     transform: scale(1.2);
 }
 
@@ -131,7 +130,7 @@ body{
 }
 
 .welcome-card h1 i{
-    color: #f0c27f;
+    color: #0b1a2e;
     margin-right: 12px;
 }
 
@@ -145,7 +144,7 @@ body{
 
 .badge-count i{
     margin-right: 6px;
-    color: #b68b5c;
+    color: #a0b8cf;
 }
 
 /*formulario */
