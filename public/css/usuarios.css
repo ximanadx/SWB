@@ -1,0 +1,337 @@
+/* ===============================
+   Estilo general del modulo
+   ================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+body {
+    background-color: #f4f7fc;
+    color: #1e3347;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+/* ================================
+  La barra de navegacion
+   ================================ */
+.navbar {
+    background-color: #0b1a2e;
+    color: #ffffff;
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.navbar .logo h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.navbar .menu {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.navbar .menu a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.92rem;
+    transition: 0.2s;
+}
+
+.navbar .menu a:hover,
+.navbar .menu a.activo {
+    background-color: #1f3a57;
+    color: #ffffff;
+}
+
+.navbar .menu a.btn-salir {
+    background-color: #dc3545;
+    color: #ffffff;
+    margin-left: 8px;
+}
+
+.navbar .menu a.btn-salir:hover {
+    background-color: #b02a37;
+}
+
+/* =========================================
+   el contenedor y cabecera del modulo
+   ========================================= */
+.contenedor {
+    max-width: 1200px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+}
+
+.cabecera-modulo {
+    background-color: #ffffff;
+    padding: 1.6rem 2.2rem;
+    border-radius: 28px;
+    box-shadow: 0 8px 24px rgba(0, 20, 40, 0.06);
+    margin-bottom: 1.8rem;
+}
+
+.cabecera-modulo h1 {
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: #0b1a2e;
+    margin: 0;
+}
+
+.cabecera-modulo p {
+    color: #1f3a57;
+    font-size: 0.95rem;
+    margin: 4px 0 0 0;
+}
+
+/* =========================================
+   el sistema de tabs
+   ========================================= */
+.tabs-contenedor input[type="radio"] {
+    display: none;
+}
+
+.tabs-botones {
+    display: flex;
+    gap: 10px;
+    margin-bottom: -1px;
+    padding-left: 16px;
+}
+
+.tab-label {
+    padding: 11px 24px;
+    background-color: #eef3f9;
+    color: #1f3a57;
+    font-weight: 600;
+    border-radius: 18px 18px 0 0;
+    cursor: pointer;
+    border: 1px solid #dde4ed;
+    border-bottom: none;
+    transition: 0.2s;
+}
+
+.tab-label:hover {
+    background-color: #dce6f2;
+}
+
+.panel-tab {
+    display: none;
+}
+
+/* Pestaña activa con el azul marino del dashboard */
+#tab-usuarios:checked ~ .tabs-botones label[for="tab-usuarios"],
+#tab-roles:checked ~ .tabs-botones label[for="tab-roles"] {
+    background-color: #ffffff;
+    color: #0b1a2e;
+    border-top: 3px solid #0b1a2e;
+}
+
+#tab-usuarios:checked ~ .tabs-contenido #contenido-usuarios,
+#tab-roles:checked ~ .tabs-contenido #contenido-roles {
+    display: block;
+}
+
+/* ===========================
+   Tarjetas y Formularios
+   =========================== */
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #eef3f9;
+    border-radius: 28px;
+    padding: 2rem 2.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 20, 40, 0.06);
+}
+
+.tarjeta h3 {
+    color: #0b1a2e;
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-bottom: 1px solid #eef3f9;
+    padding-bottom: 10px;
+}
+
+.formulario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.4rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #1e3347;
+    letter-spacing: 0.3px;
+}
+
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid #dde4ed;
+    border-radius: 60px;
+    font-size: 0.95rem;
+    background-color: #fafcff;
+    color: #333333;
+    transition: 0.2s;
+}
+
+.campo input::placeholder {
+    color: #8a99ad;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #1f3a57;
+    background-color: #ffffff;
+}
+
+/* =========================================
+   Los botones
+   ========================================= */
+.acciones-form {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-biblio {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+    border: none;
+    transition: 0.2s;
+}
+
+.btn-biblio-primario {
+    background-color: #0b1a2e;
+    color: #ffffff;
+}
+
+.btn-biblio-primario:hover {
+    background-color: #1f3a57;
+    color: #ffffff;
+}
+
+.btn-biblio-secundario {
+    background-color: #eef3f9;
+    color: #1f3a57;
+}
+
+.btn-biblio-secundario:hover {
+    background-color: #dce6f2;
+    color: #0b1a2e;
+}
+
+.btn-biblio-buscar {
+    background-color: #1f3a57;
+    color: #ffffff;
+}
+
+.btn-biblio-buscar:hover {
+    background-color: #0b1a2e;
+    color: #ffffff;
+}
+
+/* ===============================
+   El buscador y tablas crud
+   ===============================*/
+.barra-busqueda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.barra-busqueda h3 {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.grupo-buscar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.grupo-buscar input {
+    padding: 9px 16px;
+    border: 1px solid #dde4ed;
+    border-radius: 60px;
+    min-width: 240px;
+    background-color: #fafcff;
+    color: #333333;
+    font-size: 0.92rem;
+}
+
+.grupo-buscar input:focus {
+    outline: none;
+    border-color: #1f3a57;
+    background-color: #ffffff;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+thead {
+    background-color: #eef3f9;
+    color: #0b1a2e;
+}
+
+th, td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eef3f9;
+    color: #1e3347;
+}
+
+.tabla-vacia {
+    text-align: center;
+    color: #6c7a89;
+    font-style: italic;
+    padding: 26px;
+}
