@@ -456,45 +456,200 @@
 
 /* ===== Fin seccion (PRESTAMOS) ===== */
 
-/* ------ Seccion css de Nixon Rodriguez (DEVOLUCIONES Y MULTAS) ------ */
+/* ------ Nixon Rodriguez (DEVOLUCIONES Y MULTAS) ------ */
 
-/* Oculta los radio inputs usados para alternar pestañas */
-.modulo-devoluciones .tab-input {
-  display: none;
+/* estilos devoluciones y multas */
+.modulo-devoluciones .contenedor {
+  max-width: 1200px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  flex: 1;
 }
 
-/* Estilo de las pestañas (Devoluciones / Multas y vencidos)[cite: 13, 14] */
-.modulo-devoluciones .tab-etiqueta {
-  display: inline-block;
-  padding: 8px 16px;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
+.modulo-devoluciones .cabecera-modulo {
+  background-color: #ffffff;
+  padding: 1.6rem 2.2rem;
+  border-radius: 28px;
+  box-shadow: 0 8px 24px rgba(0, 20, 40, 0.06);
+  margin-bottom: 1.8rem;
+}
+
+.modulo-devoluciones .cabecera-modulo h1 {
+  font-size: 1.85rem;
   font-weight: 600;
+  color: #0b1a2e;
+  margin: 0;
 }
 
-/* Oculta por defecto cada panel hasta que su pestaña esté seleccionada */
-.modulo-devoluciones .tab-panel {
+.modulo-devoluciones .cabecera-modulo p {
+  color: #1f3a57;
+  font-size: 0.95rem;
+  margin: 4px 0 0 0;
+}
+
+.modulo-devoluciones .tabs-contenedor input[type="radio"] {
   display: none;
-  padding-top: 20px;
 }
 
-/* Marca visualmente la pestaña activa */
-.modulo-devoluciones #tab-devoluciones:checked ~ .tab-etiqueta[for="tab-devoluciones"],
-.modulo-devoluciones #tab-multas:checked ~ .tab-etiqueta[for="tab-multas"] {
-  border-bottom-color: currentColor;
+.modulo-devoluciones .tabs-botones {
+  display: flex;
+  gap: 10px;
+  margin-bottom: -1px;
+  padding-left: 16px;
 }
 
-/* Muestra únicamente el panel correspondiente a la pestaña marcada */
-.modulo-devoluciones #tab-devoluciones:checked ~ #panel-devoluciones,
-.modulo-devoluciones #tab-multas:checked ~ #panel-multas {
+.modulo-devoluciones .tab-label {
+  padding: 11px 24px;
+  background-color: #eef3f9;
+  color: #1f3a57;
+  font-weight: 600;
+  border-radius: 18px 18px 0 0;
+  cursor: pointer;
+  border: 1px solid #dde4ed;
+  border-bottom: none;
+}
+
+.modulo-devoluciones .panel-tab {
+  display: none;
+}
+
+.modulo-devoluciones #tab-devoluciones:checked ~ .tabs-botones label[for="tab-devoluciones"],
+.modulo-devoluciones #tab-multas:checked ~ .tabs-botones label[for="tab-multas"] {
+  background-color: #ffffff;
+  color: #0b1a2e;
+  border-top: 3px solid #0b1a2e;
+}
+
+.modulo-devoluciones #tab-devoluciones:checked ~ .tabs-contenido #contenido-devoluciones,
+.modulo-devoluciones #tab-multas:checked ~ .tabs-contenido #contenido-multas {
   display: block;
 }
 
-/* Línea divisoria entre el formulario y la tabla dentro de la pestaña */
-.modulo-devoluciones .separador-seccion {
-  border: 0;
-  border-top: 1px solid #e2d7c6;
-  margin: 24px 0;
+.modulo-devoluciones .tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #eef3f9;
+  border-radius: 28px;
+  padding: 2rem 2.2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 24px rgba(0, 20, 40, 0.06);
 }
 
-/* ------ Fin seccion (DEVOLUCIONES Y MULTAS) ------ */
+.modulo-devoluciones .formulario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.4rem;
+}
+
+.modulo-devoluciones .campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.modulo-devoluciones .campo label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #1e3347;
+}
+
+.modulo-devoluciones .campo input,
+.modulo-devoluciones .campo select {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #dde4ed;
+  border-radius: 60px;
+  font-size: 0.95rem;
+  background-color: #fafcff;
+  color: #333333;
+}
+
+.modulo-devoluciones .acciones-form {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.modulo-devoluciones .btn-biblio {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.modulo-devoluciones .btn-biblio-primario {
+  background-color: #0b1a2e;
+  color: #ffffff;
+}
+
+.modulo-devoluciones .btn-biblio-secundario {
+  background-color: #eef3f9;
+  color: #1f3a57;
+}
+
+.modulo-devoluciones .btn-biblio-buscar {
+  background-color: #1f3a57;
+  color: #ffffff;
+}
+
+.modulo-devoluciones .barra-busqueda {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modulo-devoluciones .grupo-buscar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modulo-devoluciones .grupo-buscar input {
+  padding: 9px 16px;
+  border: 1px solid #dde4ed;
+  border-radius: 60px;
+  min-width: 240px;
+  background-color: #fafcff;
+  color: #333333;
+  font-size: 0.92rem;
+}
+
+.modulo-devoluciones .tabla-responsive {
+  overflow-x: auto;
+}
+
+.modulo-devoluciones table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.modulo-devoluciones thead {
+  background-color: #eef3f9;
+  color: #0b1a2e;
+}
+
+.modulo-devoluciones th,
+.modulo-devoluciones td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eef3f9;
+  color: #1e3347;
+}
+
+.modulo-devoluciones .tabla-vacia {
+  text-align: center;
+  color: #6c7a89;
+  font-style: italic;
+  padding: 26px;
+}
+/* fin devoluciones y multas */
