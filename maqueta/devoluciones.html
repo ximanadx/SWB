@@ -1,88 +1,52 @@
 <!DOCTYPE html>
-<!--
-  ===========================================================================
-  Archivo: maqueta/devoluciones.html
-  Módulo: Devoluciones y Multas (Integrante N.º 4)
-  Entrega: Primer Parcial — Maqueta estática con pestañas (tabs)
-  Lineamientos aplicados:
-    - Sin datos ficticios ni valores de ejemplo (solo estructura de diseño)[cite: 11].
-    - Interfaz compacta en pestañas para evitar múltiples archivos HTML[cite: 13, 14].
-    - Hereda estilos compartidos del proyecto; ajustes visuales sujetos a avance
-      de estilos generales del equipo[cite: 12, 14].
-  ===========================================================================
--->
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Devoluciones y Multas | Biblioteca</title>
-  <!-- Hoja de estilos general compartida -->
+  <title>Devoluciones y Multas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
   <link rel="stylesheet" href="../public/css/estilos.css">
 </head>
-<!-- Clases de contexto del módulo para heredar estilos base y aplicar pestañas -->
 <body class="modulo-prestamos modulo-devoluciones">
-
-  <!-- =====================================================================
-       ENCABEZADO Y MENÚ PRINCIPAL
-       Navegación superior del módulo hacia Devoluciones/Multas y Préstamos.
-       ===================================================================== -->
-  <header class="encabezado">
-    <div class="encabezado-contenido">
-      <a href="devoluciones.html" class="logo"><span>Biblioteca</span> · Devoluciones y Multas</a>
-      <nav aria-label="Navegación principal">
-        <ul class="menu">
-          <li><a href="devoluciones.html" class="activo">Devoluciones y Multas</a></li>
-          <li><a href="prestamos.html">Préstamos</a></li>
-        </ul>
-      </nav>
+  <nav class="navbar">
+    <div class="logo">
+      <h2>Biblioteca</h2>
     </div>
-  </header>
+    <div class="menu">
+      <a href="dashboard.html">Inicio</a>
+      <a href="prestamos.html">Préstamos</a>
+      <a href="devoluciones.html" class="activo">Devoluciones y Multas</a>
+      <a href="login.html" class="btn-salir">Salir</a>
+    </div>
+  </nav>
 
-  <!-- =====================================================================
-       CONTENIDO PRINCIPAL
-       ===================================================================== -->
-  <main class="contenido">
-    <!-- Ubicación actual dentro del módulo -->
-    <p class="migas">Devoluciones y Multas</p>
+  <main class="contenedor">
+    <div class="cabecera-modulo">
+      <h1>Devoluciones y Multas</h1>
+      <p>Registro de devoluciones, control de stock y multas</p>
+    </div>
 
-    <!-- Título principal de la vista -->
-    <div class="titulo-pagina">
-      <div>
-        <h1>Devoluciones y Multas</h1>
-        <p class="subtitulo">Diseño de interfaz por pestañas</p>
+    <!-- Pestanas del modulo -->
+    <div class="tabs-contenedor">
+      <input type="radio" name="tabs-devoluciones" id="tab-devoluciones" checked>
+      <input type="radio" name="tabs-devoluciones" id="tab-multas">
+
+      <div class="tabs-botones">
+        <label for="tab-devoluciones" class="tab-label">Devoluciones</label>
+        <label for="tab-multas" class="tab-label">Multas y vencidos</label>
       </div>
-    </div>
 
-    <!-- ===================================================================
-         CONTENEDOR DE PESTAÑAS (CSS PURO CON RADIO INPUTS)
-         Permite alternar entre "Devoluciones" y "Multas y vencidos" sin
-         necesidad de archivos HTML separados ni JavaScript[cite: 13, 14].
-         =================================================================== -->
-    <section class="tarjeta tabs-contenedor" aria-label="Pestañas del módulo">
-      <!-- Radio inputs ocultos que controlan qué panel se muestra -->
-      <input type="radio" name="tab-modulo" id="tab-devoluciones" class="tab-input" checked>
-      <label for="tab-devoluciones" class="tab-etiqueta">Devoluciones</label>
-
-      <input type="radio" name="tab-modulo" id="tab-multas" class="tab-input">
-      <label for="tab-multas" class="tab-etiqueta">Multas y vencidos</label>
-
-      <!-- -----------------------------------------------------------------
-           PESTAÑA 1: DEVOLUCIONES
-           Contiene la estructura del formulario de registro, filtros y tabla
-           base, sin registros ni cálculos cargados[cite: 11, 13, 14].
-           ----------------------------------------------------------------- -->
-      <div id="panel-devoluciones" class="tab-panel">
-        <!-- Formulario base para registrar devolución -->
-        <form class="formulario" action="#" method="get">
-          <div class="grupo">
-            <h2>Registro de devolución</h2>
-
-            <!-- Selección de préstamo y fecha -->
-            <div class="fila-formulario">
+      <div class="tabs-contenido">
+        <!-- Pestana de devoluciones -->
+        <div id="contenido-devoluciones" class="panel-tab">
+          <div class="tarjeta">
+            <h3>Registrar devolución</h3>
+            <form class="formulario-grid" action="#" method="get">
               <div class="campo">
                 <label for="prestamo">Préstamo</label>
                 <select id="prestamo" name="prestamo">
-                  <option value="">Seleccionar préstamo</option>
+                  <option value="">Seleccionar</option>
                 </select>
               </div>
 
@@ -90,132 +54,94 @@
                 <label for="fecha_devolucion">Fecha de devolución</label>
                 <input type="date" id="fecha_devolucion" name="fecha_devolucion">
               </div>
-            </div>
 
-            <!-- Campos de solo lectura para días de retraso y multa -->
-            <div class="fila-formulario">
               <div class="campo">
                 <label for="dias_retraso">Días de retraso</label>
-                <input type="text" id="dias_retraso" name="dias_retraso" readonly>
+                <input type="text" id="dias_retraso" name="dias_retraso">
               </div>
 
               <div class="campo">
-                <label for="multa_calculada">Multa</label>
-                <input type="text" id="multa_calculada" name="multa_calculada" readonly>
+                <label for="monto_multa">Multa</label>
+                <input type="text" id="monto_multa" name="monto_multa">
+              </div>
+
+              <div class="campo">
+                <label for="observaciones">Observaciones</label>
+                <input type="text" id="observaciones" name="observaciones">
+              </div>
+
+              <div class="acciones-form">
+                <button type="submit" class="btn-biblio btn-biblio-primario">Registrar</button>
+                <button type="reset" class="btn-biblio btn-biblio-secundario">Limpiar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="tarjeta">
+            <div class="barra-busqueda">
+              <h3>Listado de devoluciones</h3>
+              <div class="grupo-buscar">
+                <input type="search" placeholder="Buscar">
+                <button type="button" class="btn-biblio btn-biblio-buscar">Buscar</button>
               </div>
             </div>
 
-            <!-- Observaciones del ejemplar devuelto -->
-            <div class="campo">
-              <label for="observaciones">Observaciones</label>
-              <textarea id="observaciones" name="observaciones" rows="2"></textarea>
+            <div class="tabla-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Préstamo</th>
+                    <th>Fecha</th>
+                    <th>Stock</th>
+                    <th>Multa</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="6" class="tabla-vacia">Sin registros</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
+        </div>
 
-          <!-- Botones de acción del formulario -->
-          <div class="acciones">
-            <button type="submit" class="boton boton-crear">Registrar</button>
-            <button type="reset" class="boton boton-secundario">Limpiar</button>
+        <!-- Pestana de multas y vencidos -->
+        <div id="contenido-multas" class="panel-tab">
+          <div class="tarjeta">
+            <div class="barra-busqueda">
+              <h3>Multas y préstamos vencidos</h3>
+              <div class="grupo-buscar">
+                <input type="search" placeholder="Buscar">
+                <button type="button" class="btn-biblio btn-biblio-buscar">Buscar</button>
+              </div>
+            </div>
+
+            <div class="tabla-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Multa</th>
+                    <th>Préstamo</th>
+                    <th>Días retraso</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="6" class="tabla-vacia">Sin registros</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </form>
-
-        <!-- Separador visual entre formulario y listado -->
-        <hr class="separador-seccion">
-
-        <!-- Barra de búsqueda y filtros -->
-        <div class="filtros">
-          <input type="search" aria-label="Buscar" placeholder="Buscar">
-          <select aria-label="Filtro">
-            <option value="">Filtro</option>
-          </select>
-          <button type="button" class="boton">Filtrar</button>
         </div>
-
-        <!-- Estructura de tabla de devoluciones (sin datos precargados)[cite: 11] -->
-        <table class="tabla">
-          <thead>
-            <tr>
-              <th scope="col">Préstamo</th>
-              <th scope="col">Fecha</th>
-              <th scope="col">Stock</th>
-              <th scope="col">Multa</th>
-              <th scope="col">Estado</th>
-              <th scope="col">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>&mdash;</td>
-              <td>&mdash;</td>
-              <td>&mdash;</td>
-              <td>&mdash;</td>
-              <td><span class="estado estado-devuelto">Devuelto</span></td>
-              <td>
-                <div class="acciones">
-                  <button type="button" class="boton boton-ver boton-pequeno">Ver</button>
-                  <button type="button" class="boton boton-editar boton-pequeno">Editar</button>
-                  <button type="button" class="boton boton-eliminar boton-pequeno">Eliminar</button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
       </div>
-
-      <!-- -----------------------------------------------------------------
-           PESTAÑA 2: MULTAS Y VENCIDOS
-           Contiene filtros y tabla base para multas y préstamos vencidos,
-           sin datos de ejemplo[cite: 11, 13, 14].
-           ----------------------------------------------------------------- -->
-      <div id="panel-multas" class="tab-panel">
-        <!-- Barra de búsqueda y filtro por estado de multa -->
-        <div class="filtros">
-          <input type="search" aria-label="Buscar multa" placeholder="Buscar">
-          <select aria-label="Estado de multa">
-            <option value="">Estado</option>
-          </select>
-          <button type="button" class="boton">Buscar</button>
-        </div>
-
-        <!-- Estructura de tabla de multas (sin datos precargados)[cite: 11] -->
-        <table class="tabla">
-          <thead>
-            <tr>
-              <th scope="col">Multa</th>
-              <th scope="col">Préstamo</th>
-              <th scope="col">Días retraso</th>
-              <th scope="col">Monto</th>
-              <th scope="col">Estado</th>
-              <th scope="col">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>&mdash;</td>
-              <td>&mdash;</td>
-              <td>&mdash;</td>
-              <td>&mdash;</td>
-              <td><span class="estado estado-vencido">Pendiente</span></td>
-              <td>
-                <div class="acciones">
-                  <button type="button" class="boton boton-crear boton-pequeno">Marcar pagada</button>
-                  <button type="button" class="boton boton-editar boton-pequeno">Editar</button>
-                  <button type="button" class="boton boton-eliminar boton-pequeno">Eliminar</button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    </div>
   </main>
-
-  <!-- =====================================================================
-       PIE DE PÁGINA
-       ===================================================================== -->
-  <footer class="pie">
-    Biblioteca &copy; 2026
-  </footer>
-
 </body>
 </html>
