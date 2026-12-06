@@ -4,7 +4,77 @@
 /* ===== Seccion css (PRESTAMOS) ===== */
 
 /* ---------- General ---------- */
-.modulo-prestamos {
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+body {
+    background-color: #f4f7fc;
+    color: #1e3347;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+/* ---------- Barra de navegacion---------- */
+.navbar {
+    background-color: #0b1a2e;
+    padding: 0.8rem 2rem;
+    color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 1);
+}
+
+.navbar .logo h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.navbar .menu {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.navbar .menu a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.92rem;
+    transition: 0.2s;
+}
+
+.navbar .menu a:hover,
+.navbar .menu a.activo {
+    background-color: #1f3a57;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.navbar .menu a.btn-salir {
+    background-color: #5a6778;
+    color: #ffffff;
+    margin-left: 8px;
+}
+
+.navbar .menu a.btn-salir:hover {
+    background-color: #434e5c;
+    color: #ffffff;
+}
+
+.modulo-devoluciones {
     margin: 0;
     font-family: 'Segoe UI', Roboto, Arial, sans-serif;
     font-size: 16px;
@@ -12,42 +82,15 @@
     background-color: #fbf8f3;
 }
 
-.modulo-prestamos * {
-    box-sizing: border-box;
-}
-
-.modulo-prestamos a {
-    color: #6b3a24;
-}
-
-.modulo-prestamos h1,
-.modulo-prestamos h2 {
-    font-family: Cambria, 'Times New Roman', serif;
-    margin: 0 0 5px 0;
-}
-
-.modulo-prestamos h1 {
-    font-size: 28px;
-}
-
-.modulo-prestamos h2 {
-    font-size: 20px;
-    margin-bottom: 15px;
-    color: #6b3a24;
-}
-
-.modulo-prestamos p {
-    margin: 0;
-}
 
 /* ---------- Encabezado y menu ---------- */
-.modulo-prestamos .encabezado {
+.modulo-devoluciones .encabezado {
     background-color: #6b3a24;
     color: white;
     border-bottom: 4px solid #c89b3c;
 }
 
-.modulo-prestamos .encabezado-contenido {
+.modulo-devoluciones .encabezado-contenido {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -58,7 +101,7 @@
     padding: 15px;
 }
 
-.modulo-prestamos .logo {
+.modulo-devoluciones .logo {
     font-family: Cambria, 'Times New Roman', serif;
     font-size: 21px;
     font-weight: bold;
@@ -66,11 +109,11 @@
     text-decoration: none;
 }
 
-.modulo-prestamos .logo span {
+.modulo-devoluciones .logo span {
     color: #c89b3c;
 }
 
-.modulo-prestamos .menu {
+.modulo-devoluciones .menu {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
@@ -79,7 +122,7 @@
     padding: 0;
 }
 
-.modulo-prestamos .menu a {
+.modulo-devoluciones .menu a {
     display: block;
     padding: 7px 14px;
     color: white;
@@ -88,25 +131,25 @@
     transition: background-color 0.3s;
 }
 
-.modulo-prestamos .menu a:hover {
+.modulo-devoluciones .menu a:hover {
     background-color: #4e2817;
 }
 
 /* Pagina actual */
-.modulo-prestamos .menu a.activo {
+.modulo-devoluciones .menu a.activo {
     background-color: #c89b3c;
     color: #2b211c;
     font-weight: bold;
 }
 
 /* ---------- Contenido y pie ---------- */
-.modulo-prestamos .contenido {
+.modulo-devoluciones .contenido {
     max-width: 1100px;
     margin: 0 auto;
     padding: 30px 15px;
 }
 
-.modulo-prestamos .titulo-pagina {
+.modulo-devoluciones .titulo-pagina {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -115,17 +158,17 @@
     margin-bottom: 25px;
 }
 
-.modulo-prestamos .subtitulo {
+.modulo-devoluciones .subtitulo {
     color: #6e625a;
 }
 
-.modulo-prestamos .migas {
+.modulo-devoluciones .migas {
     font-size: 14px;
     color: #6e625a;
     margin-bottom: 12px;
 }
 
-.modulo-prestamos .pie {
+.modulo-devoluciones .pie {
     text-align: center;
     padding: 15px;
     font-size: 14px;
@@ -135,7 +178,7 @@
 }
 
 /* ---------- Tarjetas ---------- */
-.modulo-prestamos .tarjeta {
+.modulo-devoluciones .tarjeta {
     background-color: white;
     border: 1px solid #e2d7c6;
     border-radius: 8px;
@@ -145,14 +188,14 @@
 }
 
 /* Totales */
-.modulo-prestamos .resumen {
+.modulo-devoluciones .resumen {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
     margin-bottom: 25px;
 }
 
-.modulo-prestamos .resumen .tarjeta {
+.modulo-devoluciones .resumen .tarjeta {
     flex: 1;
     min-width: 190px;
     margin: 0;
@@ -160,16 +203,16 @@
     border-left: 5px solid #6b3a24;
 }
 
-.modulo-prestamos .resumen .vencidos {
+.modulo-devoluciones .resumen .vencidos {
     border-left-color: #b3261e;
 }
 
-.modulo-prestamos .resumen .tarjeta p {
+.modulo-devoluciones .resumen .tarjeta p {
     font-size: 14px;
     color: #6e625a;
 }
 
-.modulo-prestamos .resumen .tarjeta .numero {
+.modulo-devoluciones .resumen .tarjeta .numero {
     font-family: Cambria, 'Times New Roman', serif;
     font-size: 36px;
     font-weight: bold;
@@ -177,12 +220,12 @@
     margin-top: 4px;
 }
 
-.modulo-prestamos .resumen .vencidos .numero {
+.modulo-devoluciones .resumen .vencidos .numero {
     color: #b3261e;
 }
 
 /* ---------- Botones ---------- */
-.modulo-prestamos .boton {
+.modulo-devoluciones .boton {
     display: inline-block;
     padding: 9px 18px;
     border: none;
@@ -197,99 +240,99 @@
     transition: background-color 0.3s;
 }
 
-.modulo-prestamos .boton:hover {
+.modulo-devoluciones .boton:hover {
     background-color: #4e2817;
 }
 
-.modulo-prestamos .boton-crear {
+.modulo-devoluciones .boton-crear {
     background-color: #2e7d32;
 }
 
-.modulo-prestamos .boton-crear:hover {
+.modulo-devoluciones .boton-crear:hover {
     background-color: #1f5a22;
 }
 
-.modulo-prestamos .boton-ver {
+.modulo-devoluciones .boton-ver {
     background-color: #6b3a24;
 }
 
-.modulo-prestamos .boton-editar {
+.modulo-devoluciones .boton-editar {
     background-color: #b26a00;
 }
 
-.modulo-prestamos .boton-editar:hover {
+.modulo-devoluciones .boton-editar:hover {
     background-color: #8a5200;
 }
 
-.modulo-prestamos .boton-eliminar {
+.modulo-devoluciones .boton-eliminar {
     background-color: #b3261e;
 }
 
-.modulo-prestamos .boton-eliminar:hover {
+.modulo-devoluciones .boton-eliminar:hover {
     background-color: #8c1d17;
 }
 
-.modulo-prestamos .boton-secundario {
+.modulo-devoluciones .boton-secundario {
     background-color: white;
     color: #2b211c;
     border: 1px solid #e2d7c6;
 }
 
-.modulo-prestamos .boton-secundario:hover {
+.modulo-devoluciones .boton-secundario:hover {
     background-color: #f7f1e6;
 }
 
-.modulo-prestamos .boton-pequeno {
+.modulo-devoluciones .boton-pequeno {
     padding: 5px 10px;
     font-size: 13px;
 }
 
-.modulo-prestamos .acciones {
+.modulo-devoluciones .acciones {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
 /* ---------- Formularios ---------- */
-.modulo-prestamos .formulario {
+.modulo-devoluciones .formulario {
     max-width: 760px;
 }
 
-.modulo-prestamos .grupo {
+.modulo-devoluciones .grupo {
     border: 1px solid #e2d7c6;
     border-radius: 8px;
     padding: 15px 15px 0 15px;
     margin-bottom: 20px;
 }
 
-.modulo-prestamos .grupo h2 {
+.modulo-devoluciones .grupo h2 {
     font-size: 17px;
 }
 
-.modulo-prestamos .fila-formulario {
+.modulo-devoluciones .fila-formulario {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
 }
 
-.modulo-prestamos .fila-formulario .campo {
+.modulo-devoluciones .fila-formulario .campo {
     flex: 1;
     min-width: 240px;
 }
 
-.modulo-prestamos .campo {
+.modulo-devoluciones .campo {
     margin-bottom: 18px;
 }
 
-.modulo-prestamos .campo label {
+.modulo-devoluciones .campo label {
     display: block;
     font-weight: bold;
     margin-bottom: 5px;
 }
 
-.modulo-prestamos .campo input,
-.modulo-prestamos .campo select,
-.modulo-prestamos .campo textarea {
+.modulo-devoluciones .campo input,
+.modulo-devoluciones .campo select,
+.modulo-devoluciones .campo textarea {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid #e2d7c6;
@@ -300,27 +343,27 @@
     color: #2b211c;
 }
 
-.modulo-prestamos .campo input:disabled {
+.modulo-devoluciones .campo input:disabled {
     background-color: #f7f1e6;
     color: #6e625a;
 }
 
-.modulo-prestamos .ayuda {
+.modulo-devoluciones .ayuda {
     font-size: 13px;
     color: #6e625a;
     margin-top: 4px;
 }
 
 /* Busqueda */
-.modulo-prestamos .filtros {
+.modulo-devoluciones .filtros {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 15px;
 }
 
-.modulo-prestamos .filtros input,
-.modulo-prestamos .filtros select {
+.modulo-devoluciones .filtros input,
+.modulo-devoluciones .filtros select {
     padding: 8px 12px;
     border: 1px solid #e2d7c6;
     border-radius: 8px;
@@ -329,45 +372,45 @@
     background-color: white;
 }
 
-.modulo-prestamos .filtros input {
+.modulo-devoluciones .filtros input {
     flex: 1;
     min-width: 180px;
 }
 
 /* ---------- Tablas ---------- */
-.modulo-prestamos .tabla {
+.modulo-devoluciones .tabla {
     width: 100%;
     border-collapse: collapse;
     background-color: white;
 }
 
-.modulo-prestamos .tabla th,
-.modulo-prestamos .tabla td {
+.modulo-devoluciones .tabla th,
+.modulo-devoluciones .tabla td {
     padding: 10px;
     text-align: left;
     border-bottom: 1px solid #e2d7c6;
 }
 
-.modulo-prestamos .tabla th {
+.modulo-devoluciones .tabla th {
     background-color: #f7f1e6;
     font-size: 14px;
 }
 
-.modulo-prestamos .tabla tr:nth-child(even) td {
+.modulo-devoluciones .tabla tr:nth-child(even) td {
     background-color: #fdfaf5;
 }
 
-.modulo-prestamos .tabla tr:hover td {
+.modulo-devoluciones .tabla tr:hover td {
     background-color: #f7f1e6;
 }
 
-.modulo-prestamos .tabla .acciones {
+.modulo-devoluciones .tabla .acciones {
     flex-wrap: nowrap;
     gap: 5px;
 }
 
 /* Estados */
-.modulo-prestamos .estado {
+.modulo-devoluciones .estado {
     display: inline-block;
     padding: 2px 10px;
     border-radius: 12px;
@@ -375,27 +418,27 @@
     font-weight: bold;
 }
 
-.modulo-prestamos .estado-activo {
+.modulo-devoluciones .estado-activo {
     background-color: #e3f3e4;
     color: #2e7d32;
 }
 
-.modulo-prestamos .estado-vencido {
+.modulo-devoluciones .estado-vencido {
     background-color: #fbe4e2;
     color: #b3261e;
 }
 
-.modulo-prestamos .estado-devuelto {
+.modulo-devoluciones .estado-devuelto {
     background-color: #ece8e3;
     color: #6e625a;
 }
 
-.modulo-prestamos .estado-anulado {
+.modulo-devoluciones .estado-anulado {
     background-color: #f3e9d6;
     color: #b26a00;
 }
 
-.modulo-prestamos .paginacion {
+.modulo-devoluciones .paginacion {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -407,49 +450,49 @@
 }
 
 /* ---------- Detalle ---------- */
-.modulo-prestamos .detalle {
+.modulo-devoluciones .detalle {
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 25px;
 }
 
-.modulo-prestamos .detalle th,
-.modulo-prestamos .detalle td {
+.modulo-devoluciones .detalle th,
+.modulo-devoluciones .detalle td {
     padding: 6px 0;
     text-align: left;
     vertical-align: top;
 }
 
-.modulo-prestamos .detalle th {
+.modulo-devoluciones .detalle th {
     width: 190px;
     color: #6e625a;
 }
 
-.modulo-prestamos .columnas {
+.modulo-devoluciones .columnas {
     display: flex;
     flex-wrap: wrap;
     gap: 25px;
 }
 
-.modulo-prestamos .columnas .tarjeta {
+.modulo-devoluciones .columnas .tarjeta {
     flex: 1;
     min-width: 300px;
 }
 
 /* ---------- Mensajes ---------- */
-.modulo-prestamos .alerta {
+.modulo-devoluciones .alerta {
     padding: 15px;
     border-radius: 8px;
     margin-bottom: 20px;
 }
 
-.modulo-prestamos .alerta-peligro {
+.modulo-devoluciones .alerta-peligro {
     background-color: #fbe4e2;
     border: 1px solid #efb7b2;
     color: #b3261e;
 }
 
-.modulo-prestamos .alerta-info {
+.modulo-devoluciones .alerta-info {
     background-color: #f7f1e6;
     border: 1px solid #e2d7c6;
 }
