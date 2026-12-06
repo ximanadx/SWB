@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<!-- prestamos.html - Listado de préstamos (Leer) | Módulo Préstamos -->
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Préstamos activos | Biblioteca</title>
   <link rel="stylesheet" href="../public/css/prestamos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  <title>Préstamos | SWB (Library management System)</title>
 </head>
+
 <body class="modulo-prestamos">
 
-  <!-- Encabezado y menú (igual al de los demás módulos) -->
+  <!-- Encabezado y menú  -->
   <header class="navbar">
     <div class="logo">
-      <h2>Biblioteca Central</h2>
+      <h2 class="navbar-brand"> <i class="fas fa-book-open"> </i> SWB </h2>
     </div>
     <nav class="menu">
       <a href="dashboard.html">Inicio</a>
@@ -21,19 +23,20 @@
       <a href="prestamos.html" class="activo">Préstamos</a>
       <a href="devoluciones.html">Devoluciones</a>
       <a href="reportes.html">Reportes</a>
-      <a href="login.html" class="btn-salir">Cerrar Sesión</a>
+      <a href="login.html" class="btn-salir"><i class="fas fa-sign-out-alt"></i></a>
     </nav>
   </header>
 
   <!-- Contenido -->
-  <main class="contenido">
+  <main class="contenedor">
     <p class="migas">Préstamos &rsaquo; Activos</p>
 
-    <div class="titulo-pagina">
-      <div>
-        <h1>Préstamos activos</h1>
-        <p class="subtitulo">Libros que están prestados en este momento</p>
-      </div>
+    <section class="cabecera-modulo">
+      <h1>Préstamos activos</h1>
+      <p class="subtitulo"> Libros que están prestados en este momento.</p>
+    </section>
+
+    <!-- el sistema de tabs-->
       <div class="acciones">
         <a href="prestamo-historial.html" class="boton boton-secundario">Historial por usuario</a>
         <a href="prestamo-nuevo.html" class="boton boton-crear">+ Nuevo préstamo</a>
@@ -59,25 +62,27 @@
     <section class="tarjeta">
       <!-- Búsqueda -->
       <form class="filtros" action="prestamos.html" method="get">
-        <input type="search" name="buscar" placeholder="Buscar por usuario, cédula o libro">
         <select name="estado">
           <option value="">Activos y vencidos</option>
           <option>Activo</option>
           <option>Vencido</option>
         </select>
-        <button type="submit" class="boton">Buscar</button>
+        <div class="search-form" id="searchForm">
+          <input type="text" id="inputBuscar" placeholder="Buscar por usuario, cédula o libro" aria-label="Buscar">
+          <button type="button" id="btnBuscar"> <i class="fas fa-search"> </i> </button>
+        </div>
       </form>
 
       <!-- Tabla de préstamos -->
-      <div class="tabla-contenedor">
-        <table class="tabla">
+      <div class="tabla-responsive">
+        <table class>
           <thead>
             <tr>
               <th>Código</th>
               <th>Usuario</th>
               <th>Libro</th>
-              <th>Fecha préstamo</th>
-              <th>Fecha límite</th>
+              <th>F. Prestado</th>
+              <th>F. Límite</th>
               <th>Estado</th>
               <th>Acciones</th>
             </tr>
@@ -92,9 +97,9 @@
               <td><span class="estado estado-activo">Activo</span></td>
               <td>
                 <div class="acciones">
-                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
-                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
-                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno"> <i class="fas fa-eye"></i> </a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno"> <i class="fas fa-edit"></i> </a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno"> <i class="fas fa-trash-alt"></i> </a>
                 </div>
               </td>
             </tr>
@@ -107,9 +112,9 @@
               <td><span class="estado estado-vencido">Vencido</span></td>
               <td>
                 <div class="acciones">
-                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
-                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
-                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno"> <i class="fas fa-eye"></i> </a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno"> <i class="fas fa-edit"></i> </a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno"> <i class="fas fa-trash-alt"></i> </a>
                 </div>
               </td>
             </tr>
@@ -122,9 +127,9 @@
               <td><span class="estado estado-vencido">Vencido</span></td>
               <td>
                 <div class="acciones">
-                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
-                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
-                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno"> <i class="fas fa-eye"></i> </a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno"> <i class="fas fa-edit"></i> </a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno"> <i class="fas fa-trash-alt"></i> </a>
                 </div>
               </td>
             </tr>
@@ -137,9 +142,9 @@
               <td><span class="estado estado-activo">Activo</span></td>
               <td>
                 <div class="acciones">
-                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
-                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
-                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno"> <i class="fas fa-eye"></i> </a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno"> <i class="fas fa-edit"></i> </a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno"> <i class="fas fa-trash-alt"></i> </a>
                 </div>
               </td>
             </tr>
@@ -152,9 +157,9 @@
               <td><span class="estado estado-activo">Activo</span></td>
               <td>
                 <div class="acciones">
-                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno">Ver</a>
-                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno">Editar</a>
-                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno">Anular</a>
+                  <a href="prestamo-ver.html" class="boton boton-ver boton-pequeno"> <i class="fas fa-eye"></i> </a>
+                  <a href="prestamo-editar.html" class="boton boton-editar boton-pequeno"> <i class="fas fa-edit"></i> </a>
+                  <a href="prestamo-eliminar.html" class="boton boton-eliminar boton-pequeno"> <i class="fas fa-trash-alt"></i> </a>
                 </div>
               </td>
             </tr>

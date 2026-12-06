@@ -12,9 +12,10 @@ body{
 }
 
 /* navbar*/
-.navbar{
+.navbar {
     background: #0b1a2e;
     padding: 0.8rem 2rem;
+    color: #ffffff;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -22,57 +23,46 @@ body{
     box-shadow: 0 4px 12px rgba(0, 0, 0, 1);
 }
 
-.navbar-brand{
-    font-size: 1.6rem;
+.navbar .logo h2 {
+    font-size: 1.5rem;
     font-weight: 600;
-    color: white;
-    letter-spacing: 0.5px;
-}
-
-.navbar-brand i{
     color: #ffffff;
-    margin-right: 10px;
+    letter-spacing: 0.5px;
+    margin: 0;
 }
 
-.search-form{
+.navbar .menu {
     display: flex;
-    gap: 8px;
-    background: #1e3347;
-    padding: 4px 12px 4px 18px;
-    border-radius: 40px;
+    gap: 10px;
+    flex-wrap: wrap;
     align-items: center;
-    border: 1px solid #3a503a;
 }
 
-.search-form input{
-    background: transparent;
-    border: none;
-    padding: 8px 8px;
-    color: white;
-    width: 200px;
-    font-size: 0.95rem;
-    outline: none;
-}
-
-.search-form input::placeholder{
-    color: #a0b8cf;
-    font-weight: 300;
-}
-
-.search-form button{
-    background: white;
-    border: none;
-    color: #0b1a2e;
-    padding: 6px 16px;
+.navbar .menu a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 8px 16px;
     border-radius: 30px;
-    font-weight: 600;
-    cursor: pointer;
+    font-size: 0.92rem;
     transition: 0.2s;
 }
 
-.search-form button:hover{
-    background: #a0b8cf;
-    transform: scale(1.2);
+.navbar .menu a:hover,
+.navbar .menu a.activo {
+    background-color: #1f3a57;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.navbar .menu a.btn-salir {
+    background-color: #5a6778;
+    color: #ffffff;
+    margin-left: 8px;
+}
+
+.navbar .menu a.btn-salir:hover {
+    background-color: #434e5c;
+    color: #ffffff;
 }
 
 /* alert */
@@ -191,4 +181,100 @@ body{
 .form-group input:focus{
     border-color: #b685bc;
     outline: none;
+}
+
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #eef3f9;
+    border-radius: 28px;
+    padding: 2rem 2.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 20, 40, 0.06);
+}
+
+.tarjeta h3 {
+    color: #0b1a2e;
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-bottom: 1px solid #eef3f9;
+    padding-bottom: 10px;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+thead {
+    background-color: #eef3f9;
+    color: #0b1a2e;
+}
+
+th, td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eef3f9;
+    color: #1e3347;
+}
+
+.barra-busqueda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.barra-busqueda h3 {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.search-form{
+    display: flex;
+    gap: 8px;
+    background: #1e3347;
+    padding: 4px 12px 4px 18px;
+    border-radius: 40px;
+    align-items: center;
+    border: 1px solid #3a503a;
+}
+
+.search-form input{
+    background: transparent;
+    border: none;
+    padding: 8px 8px;
+    color: white;
+    min-width: 240px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.search-form input::placeholder{
+    color: #a0b8cf;
+    font-weight: 300;
+}
+
+.search-form button{
+    background: white;
+    border: none;
+    color: #0b1a2e;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.search-form button:hover{
+    background: #a0b8cf;
+    transform: scale(1.2);
 }

@@ -1,6 +1,4 @@
-/* ===============================
-   Estilo general del modulo
-   ================================*/
+/* ---------- General ---------- */
 * {
     margin: 0;
     padding: 0;
@@ -17,19 +15,16 @@ body {
     line-height: 1.5;
 }
 
-/* ==============================
-   La barra de navegacion
-   ==============================*/
+/* ---------- Barra de navegacion---------- */
 .navbar {
     background-color: #0b1a2e;
-    color: #ffffff;
     padding: 0.8rem 2rem;
+    color: #ffffff;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
-    border-radius: 0 0 24px 24px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 1);
 }
 
 .navbar .logo h2 {
@@ -60,6 +55,7 @@ body {
 .navbar .menu a.activo {
     background-color: #1f3a57;
     color: #ffffff;
+    font-weight: bold;
 }
 
 .navbar .menu a.btn-salir {
@@ -72,15 +68,20 @@ body {
     background-color: #434e5c;
     color: #ffffff;
 }
-/* =========================================
-   el contenedor y cabecera del modulo
-   ========================================= */
+
+/* ---------- Contenido y pie ---------- */
 .contenedor {
     max-width: 1200px;
     width: 100%;
     margin: 2rem auto;
     padding: 0 1.5rem;
     flex: 1;
+}
+
+.migas {
+    font-size: 14px;
+    color: #6c7a89;
+    margin-bottom: 12px;
 }
 
 .cabecera-modulo {
@@ -98,10 +99,17 @@ body {
     margin: 0;
 }
 
-.cabecera-modulo p {
-    color: #1f3a57;
-    font-size: 0.95rem;
-    margin: 4px 0 0 0;
+.subtitulo {
+    color: #6c7a89;
+}
+
+.pie {
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: #6c7a89;
+    border-top: 1px solid #dde4ed;
+    background-color: #eef3f9;
 }
 
 /* =========================================

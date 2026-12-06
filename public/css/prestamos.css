@@ -1,96 +1,120 @@
 /* prestamos.css - Estilos del modulo de Prestamos (mismo diseño que usuarios.css) */
 
 /* ---------- General ---------- */
-.modulo-prestamos {
+* {
     margin: 0;
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    font-size: 16px;
-    color: #1e3347;
-    background-color: #f4f7fc;
-}
-
-.modulo-prestamos * {
+    padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
 }
 
-.modulo-prestamos a {
-    color: #0b1a2e;
-}
-
-.modulo-prestamos h1,
-.modulo-prestamos h2 {
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    margin: 0 0 5px 0;
-}
-
-.modulo-prestamos h1 {
-    font-size: 28px;
-}
-
-.modulo-prestamos h2 {
-    font-size: 20px;
-    margin-bottom: 15px;
-    color: #0b1a2e;
-}
-
-.modulo-prestamos p {
-    margin: 0;
-}
-
-/* ---------- Barra de navegacion (igual a la de usuarios.css) ---------- */
-.modulo-prestamos .navbar {
-    background-color: #0b1a2e;
-    color: #ffffff;
-    padding: 13px 32px;
+body {
+    background-color: #f4f7fc;
+    color: #1e3347;
+    min-height: 100vh;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    border-radius: 0 0 24px 24px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+    flex-direction: column;
+    line-height: 1.5;
 }
 
-.modulo-prestamos .navbar .logo h2 {
-    font-size: 24px;
+/* ---------- Barra de navegacion---------- */
+.navbar {
+    background: #0b1a2e;
+    padding: 0.8rem 2rem;
+    color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 1);
+}
+
+.navbar .logo h2 {
+    font-size: 1.5rem;
     font-weight: 600;
     color: #ffffff;
+    letter-spacing: 0.5px;
     margin: 0;
 }
 
-.modulo-prestamos .navbar .menu {
+.navbar .menu {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
     align-items: center;
 }
 
-.modulo-prestamos .navbar .menu a {
+.navbar .menu a {
     color: #e2e8f0;
     text-decoration: none;
     padding: 8px 16px;
     border-radius: 30px;
-    font-size: 15px;
-    font-weight: normal;
+    font-size: 0.92rem;
     transition: 0.2s;
 }
 
-.modulo-prestamos .navbar .menu a:hover,
-.modulo-prestamos .navbar .menu a.activo {
+.navbar .menu a:hover,
+.navbar .menu a.activo {
     background-color: #1f3a57;
     color: #ffffff;
+    font-weight: bold;
 }
 
-.modulo-prestamos .navbar .menu a.btn-salir {
+.navbar .menu a.btn-salir {
     background-color: #5a6778;
     color: #ffffff;
     margin-left: 8px;
 }
 
-.modulo-prestamos .navbar .menu a.btn-salir:hover {
+.navbar .menu a.btn-salir:hover {
     background-color: #434e5c;
+    color: #ffffff;
 }
 
-/* ---------- Encabezado (lo usa tambien devoluciones.html) ---------- */
+/* ---------- Contenido y pie ---------- */
+.contenedor {
+    max-width: 1200px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+}
+
+.migas {
+    font-size: 14px;
+    color: #6c7a89;
+    margin-bottom: 12px;
+}
+
+.cabecera-modulo {
+    background-color: #ffffff;
+    padding: 1.6rem 2.2rem;
+    border-radius: 28px;
+    box-shadow: 0 8px 24px rgba(0, 20, 40, 0.06);
+    margin-bottom: 1.8rem;
+}
+
+.cabecera-modulo h1 {
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: #0b1a2e;
+    margin: 0;
+}
+
+.subtitulo {
+    color: #6c7a89;
+}
+
+.pie {
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: #6c7a89;
+    border-top: 1px solid #dde4ed;
+    background-color: #eef3f9;
+}
+
+/* ---------- Encabezado ---------- */
 .modulo-prestamos .encabezado {
     background-color: #0b1a2e;
     color: white;
@@ -130,58 +154,20 @@
 }
 
 .modulo-prestamos .menu a {
-    display: block;
-    padding: 7px 14px;
-    color: white;
+    color: #e2e8f0;
     text-decoration: none;
+    padding: 8px 16px;
     border-radius: 30px;
-    transition: background-color 0.3s;
-}
-
-.modulo-prestamos .menu a:hover {
-    background-color: #1f3a57;
+    font-size: 0.92rem;
+    transition: 0.2s;
 }
 
 /* Pagina actual */
+.modulo-prestamos .menu a:hover,
 .modulo-prestamos .menu a.activo {
     background-color: #1f3a57;
     color: #ffffff;
     font-weight: bold;
-}
-
-/* ---------- Contenido y pie ---------- */
-.modulo-prestamos .contenido {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 30px 15px;
-}
-
-.modulo-prestamos .titulo-pagina {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.modulo-prestamos .subtitulo {
-    color: #6c7a89;
-}
-
-.modulo-prestamos .migas {
-    font-size: 14px;
-    color: #6c7a89;
-    margin-bottom: 12px;
-}
-
-.modulo-prestamos .pie {
-    text-align: center;
-    padding: 15px;
-    font-size: 14px;
-    color: #6c7a89;
-    border-top: 1px solid #dde4ed;
-    background-color: #eef3f9;
 }
 
 /* ---------- Tarjetas ---------- */
@@ -245,6 +231,49 @@
     background-color: #0b1a2e;
     cursor: pointer;
     transition: background-color 0.3s;
+}
+
+.search-form{
+    display: flex;
+    gap: 8px;
+    background: white;
+    padding: 4px 12px 4px 18px;
+    border-radius: 40px;
+    align-items: center;
+    border: 1px solid #dde4ed;;
+}
+
+.search-form input{
+    background: rgb(241, 231, 231);
+    border: none;
+    padding: 8px 8px;
+    color: #0b1a2e;
+    width: 200px;
+    font-size: 0.95rem;
+    width: 750px;
+    outline: none;
+}
+
+.search-form input::placeholder{
+    color: #001f3e;
+    font-weight: 300;
+}
+
+.search-form button{
+   background: #0b1a2e;
+    border: none;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s; 
+}
+
+.search-form button:hover{
+    background: #a0b8cf;
+    color: #0b1a2e;
+    transform: scale(1.2);
 }
 
 .modulo-prestamos .boton:hover {
@@ -375,7 +404,8 @@
     border: 1px solid #dde4ed;
     border-radius: 30px;
     font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    font-size: 15px;
+    color: #1e3347;
+    font-size: 20px;
     background-color: white;
 }
 
@@ -385,33 +415,37 @@
 }
 
 /* ---------- Tablas ---------- */
-.modulo-prestamos .tabla {
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+table {
     width: 100%;
     border-collapse: collapse;
-    background-color: white;
+    font-size: 0.92rem;
 }
 
-.modulo-prestamos .tabla th,
-.modulo-prestamos .tabla td {
-    padding: 10px;
-    text-align: left;
-    border-bottom: 1px solid #dde4ed;
-}
-
-.modulo-prestamos .tabla th {
+thead {
     background-color: #eef3f9;
-    font-size: 14px;
+    color: #0b1a2e;
 }
 
-.modulo-prestamos .tabla tr:nth-child(even) td {
+th, td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eef3f9;
+    color: #1e3347;
+}
+
+table tr:nth-child(even) td {
     background-color: #fafcff;
 }
 
-.modulo-prestamos .tabla tr:hover td {
+table tr:hover td {
     background-color: #eef3f9;
 }
 
-.modulo-prestamos .tabla .acciones {
+table .acciones {
     flex-wrap: nowrap;
     gap: 5px;
 }

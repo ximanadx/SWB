@@ -4,15 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Historial por usuario | Biblioteca</title>
   <link rel="stylesheet" href="../public/css/prestamos.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  <title> Historial por usuario | SWB (Library management System)</title>
 </head>
 <body class="modulo-prestamos">
 
   <!-- Encabezado y menú (igual al de los demás módulos) -->
   <header class="navbar">
     <div class="logo">
-      <h2>Biblioteca Central</h2>
+      <h2> <i class="fas fa-book-open"> </i> SWB </h2>
     </div>
     <nav class="menu">
       <a href="dashboard.html">Inicio</a>
@@ -21,20 +23,18 @@
       <a href="prestamos.html" class="activo">Préstamos</a>
       <a href="devoluciones.html">Devoluciones</a>
       <a href="reportes.html">Reportes</a>
-      <a href="login.html" class="btn-salir">Cerrar Sesión</a>
+      <a href="login.html" class="btn-salir"><i class="fas fa-sign-out-alt"></i></a>
     </nav>
   </header>
 
   <!-- Contenido -->
-  <main class="contenido">
+  <main class="contenedor">
     <p class="migas"><a href="prestamos.html">Préstamos</a> &rsaquo; Historial por usuario</p>
 
-    <div class="titulo-pagina">
-      <div>
-        <h1>Historial por usuario</h1>
-        <p class="subtitulo">Todos los préstamos que ha tenido un usuario</p>
-      </div>
-    </div>
+    <section class="cabecera-modulo">
+      <h1>Historial por Usuario</h1>
+      <p class="subtitulo">Todos los préstamos que ha tenido un usuario.</p>
+    </section>
 
     <!-- Buscar usuario -->
     <section class="tarjeta">
@@ -46,7 +46,9 @@
           <option value="4">Luis Castro · 0956789012 (desactivado)</option>
           <option value="5">Sofía Ramírez · 0945678901</option>
         </select>
-        <button type="submit" class="boton">Consultar historial</button>
+         <div class="search-form" id="searchForm">
+          <button type="button" id="btnBuscar"> <i class="fas fa-search"> </i> </button>
+        </div>
       </form>
 
       <!-- Datos del usuario -->
