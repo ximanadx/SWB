@@ -1,0 +1,222 @@
+const formDevolucion = document.getElementById("form-devolucion");
+const selectPrestamo = document.getElementById("prestamo");
+const inputFecha = document.getElementById("fecha_devolucion");
+const inputDias = document.getElementById("dias_retraso");
+const inputMulta = document.getElementById("monto_multa");
+const inputObservaciones = document.getElementById("observaciones");
+const mensajeConfirmacion = document.getElementById("mensaje-confirmacion");
+
+const errorPrestamo = document.getElementById("error-prestamo");
+const errorFecha = document.getElementById("error-fecha");
+const errorDias = document.getElementById("error-dias");
+const errorMulta = document.getElementById("error-multa");
+const errorObservaciones = document.getElementById("error-observaciones");
+
+const regexEntero = /^\d+$/;
+const regexMonto = /^\d+(\.\d{1,2})?$/;
+const regexTexto = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s.,-]+$/;
+
+function cargarOpcionesPrestamo() {
+  if (!selectPrestamo || selectPrestamo.options.length > 1) {
+    return;
+  }
+
+  const opciones = [
+    { valor: "PR-001", texto: "PR-001" },
+    { valor: "PR-002", texto: "PR-002" }
+  ];
+
+  opciones.forEach((item) => {
+    const option = document.createElement("option");
+    option.value = item.valor;
+    option.textContent = item.texto;
+    selectPrestamo.appendChild(option);
+  });
+}
+
+function marcarError(campo, elementoError, mensaje) {
+  campo.classList.add("campo-invalido");
+  elementoError.textContent = mensaje;
+}
+
+function limpiarError(campo, elementoError) {
+  campo.classList.remove("campo-invalido");
+  elementoError.textContent = "";
+}
+
+function ocultarConfirmacion() {
+  mensajeConfirmacion.textContent = "";
+  mensajeConfirmacion.style.display = "none";
+}
+
+function mostrarConfirmacion(texto) {
+  mensajeConfirmacion.textContent = texto;
+  mensajeConfirmacion.style.display = "block";
+}
+
+function validarPrestamo() {
+  const valor = selectPrestamo.value.trim();
+  if (valor === "") {
+    marcarError(selectPrestamo, errorPrestamo, "Debe seleccionar un préstamo.");
+    return false;
+  }
+  limpiarError(selectPrestamo, errorPrestamo);
+  return true;
+}
+
+function validarFechaDevolucion() {
+  const valor = inputFecha.value.trim();
+  if (valor === "") {
+    marcarError(inputFecha, errorFecha, "Debe ingresar la fecha de devolución.");
+    return false;
+  }
+
+  const fechaIngresada = new Date(`${valor}T00:00:00`);
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+
+  if (Number.isNaN(fechaIngresada.getTime())) {
+    marcarError(inputFecha, errorFecha, "Ingrese una fecha válida.");
+    return false;
+  }
+
+  if (fechaIngresada > hoy) {
+    marcarError(inputFecha, errorFecha, "La fecha de devolución no puede ser futura.");
+    return false;
+  }
+
+  limpiarError(inputFecha, errorFecha);
+  return true;
+}
+
+function validarDiasRetraso() {
+  const valor = inputDias.value.trim();
+  if (valor === "") {
+    marcarError(inputDias, errorDias, "Ingrese los días de retraso (0 si no hay retraso).");
+    return false;
+  }
+
+  if (!regexEntero.test(valor)) {
+    marcarError(inputDias, errorDias, "Los días de retraso deben ser un número entero mayor o igual a 0.");
+    return false;
+  }
+
+  limpiarError(inputDias, errorDias);
+  return true;
+}
+
+function validarMontoMulta() {
+  const valor = inputMulta.value.trim();
+  if (valor === "") {
+    marcarError(inputMulta, errorMulta, "Ingrese el monto de la multa (0 si no aplica).");
+    return false;
+  }
+
+  if (!regexMonto.test(valor)) {
+    marcarError(inputMulta, errorMulta, "Ingrese un monto válido mayor o igual a 0 (máximo 2 decimales).");
+    return false;
+  }
+
+  const montoNumerico = parseFloat(valor);
+  const diasValidos = regexEntero.test(inputDias.value.trim());
+  const diasNumericos = diasValidos ? parseInt(inputDias.value.trim(), 10) : 0;
+
+  if (diasNumericos > 0 && montoNumerico <= 0) {
+    marcarError(inputMulta, errorMulta, "Si existen días de retraso, el monto de multa debe ser mayor a 0.");
+    return false;
+  }
+
+  limpiarError(inputMulta, errorMulta);
+  return true;
+}
+
+function validarObservaciones() {
+  const valor = inputObservaciones.value.trim();
+  if (valor === "") {
+    limpiarError(inputObservaciones, errorObservaciones);
+    return true;
+  }
+
+  if (valor.length > 150) {
+    marcarError(inputObservaciones, errorObservaciones, "Las observaciones no deben superar los 150 caracteres.");
+    return false;
+  }
+
+  if (!regexTexto.test(valor)) {
+    marcarError(inputObservaciones, errorObservaciones, "Las observaciones contienen caracteres no permitidos.");
+    return false;
+  }
+
+  limpiarError(inputObservaciones, errorObservaciones);
+  return true;
+}
+
+function validarFormularioCompleto() {
+  const esPrestamoValido = validarPrestamo();
+  const esFechaValida = validarFechaDevolucion();
+  const esDiasValido = validarDiasRetraso();
+  const esMultaValida = validarMontoMulta();
+  const esObservacionValida = validarObservaciones();
+
+  return (
+    esPrestamoValido &&
+    esFechaValida &&
+    esDiasValido &&
+    esMultaValida &&
+    esObservacionValida
+  );
+}
+
+cargarOpcionesPrestamo();
+
+selectPrestamo.addEventListener("change", () => {
+  ocultarConfirmacion();
+  validarPrestamo();
+});
+
+inputFecha.addEventListener("change", () => {
+  ocultarConfirmacion();
+  validarFechaDevolucion();
+});
+
+inputDias.addEventListener("input", () => {
+  ocultarConfirmacion();
+  validarDiasRetraso();
+  if (inputMulta.value.trim() !== "") {
+    validarMontoMulta();
+  }
+});
+
+inputMulta.addEventListener("input", () => {
+  ocultarConfirmacion();
+  validarMontoMulta();
+});
+
+inputObservaciones.addEventListener("input", () => {
+  ocultarConfirmacion();
+  validarObservaciones();
+});
+
+formDevolucion.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  ocultarConfirmacion();
+
+  if (!validarFormularioCompleto()) {
+    return;
+  }
+
+  mostrarConfirmacion(
+    `Devolución validada correctamente para el préstamo ${selectPrestamo.value} con multa de $${parseFloat(inputMulta.value.trim()).toFixed(2)}.`
+  );
+});
+
+formDevolucion.addEventListener("reset", () => {
+  setTimeout(() => {
+    limpiarError(selectPrestamo, errorPrestamo);
+    limpiarError(inputFecha, errorFecha);
+    limpiarError(inputDias, errorDias);
+    limpiarError(inputMulta, errorMulta);
+    limpiarError(inputObservaciones, errorObservaciones);
+    ocultarConfirmacion();
+  }, 0);
+});
