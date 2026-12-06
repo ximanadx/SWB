@@ -1,0 +1,415 @@
+/* ===============================
+   Estilo general del modulo
+   ================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* ==============================
+   La barra de navegacion
+   ==============================*/
+.navbar {
+    background-color: #091627;
+    color: #ffffff;
+    padding: 0.6rem 0rem 0.6rem 0.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-radius: 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 1);
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    margin-left: 0;
+}
+
+.navbar .logo i {
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.navbar .logo h2 {
+    font-size: 1.40rem;
+    font-weight: 500;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+    margin: 0;
+}
+
+.navbar .menu {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.navbar .menu a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.navbar .menu a:hover,
+.navbar .menu a.activo {
+    background-color: #344254;
+    color: #ffffff;
+}
+
+.navbar .menu a.btn-salir {
+    background-color: #3a4758;
+    color: #f8fafc;
+    margin-left: 7px;
+    width: 46px;
+    height: 35px;
+    padding: 0;
+    border-radius: 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1 rem;
+}
+
+.navbar .menu a.btn-salir:hover {
+    background-color: #4b5a6e;
+    color: #ffffff;
+}
+/* =========================================
+   El contenedor y cabecera del modulo
+   ========================================= */
+.contenedor {
+    max-width: 1140px;
+    width: 100%;
+    margin: 1rem auto 2rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+}
+
+.ruta-migas {
+    font-size: 0.72rem;
+    color: #8b95a5;
+    margin-bottom: 0.85rem;
+}
+
+.cabecera-modulo {
+    background-color: #ffffff;
+    border: 1px solid #e6ebf2;
+    padding: 1.5rem 2rem;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    margin-bottom: 1.35rem;
+}
+
+.cabecera-modulo h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.cabecera-modulo p {
+    color: #64748b;
+    font-size: 0.88rem;
+    margin: 4px 0 0 0;
+}
+
+/* =========================================
+   El sistema de tabs
+   ========================================= */
+.tabs-contenedor input[type="radio"] {
+    display: none;
+}
+
+.tabs-botones {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+.tab-label {
+    padding: 8px 16px;
+    background-color: transparent;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.86rem;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.tab-label:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.panel-tab {
+    display: none;
+}
+
+#tab-usuarios:checked ~ .tabs-botones label[for="tab-usuarios"],
+#tab-roles:checked ~ .tabs-botones label[for="tab-roles"] {
+    background-color: #eef2f6;
+    color: #0f172a;
+    border-color: transparent;
+    border-top: 3px solid #1e3a5f;
+    box-shadow: none;
+}
+
+#tab-usuarios:checked ~ .tabs-contenido #contenido-usuarios,
+#tab-roles:checked ~ .tabs-contenido #contenido-roles {
+    display: block;
+}
+
+/* ===========================
+   Tarjetas y Formularios
+   =========================== */
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #e6ebf2;
+    border-radius: 14px;
+    padding: 1.65rem 2rem;
+    margin-bottom: 1.35rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.tarjeta h3 {
+    color: #0f172a;
+    margin-bottom: 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.formulario-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(170px, 200px));
+    gap: 1.15rem 3rem;
+    align-items: end;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    max-width: 240px;
+}
+
+.campo label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #162f50;
+}
+
+.campo input,
+.campo select {
+    padding: 8px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    color: #0f172a;
+    background-color: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.campo input::placeholder {
+    color: #94a3b8;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #1e3552;
+}
+
+/* =========================================
+   Los botones
+   ========================================= */
+.acciones-form {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-biblio {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.btn-biblio-primario {
+    background-color: #091627;
+    color: #ffffff;
+}
+
+.btn-biblio-primario:hover {
+    background-color: #1e3552;
+    color: #ffffff;
+}
+
+.btn-biblio-secundario {
+    background-color: #f8fafc;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.btn-biblio-secundario:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.btn-biblio-buscar {
+    background-color: #091627;
+    color: #ffffff;
+}
+
+.btn-biblio-buscar:hover {
+    background-color: #1e3552;
+    color: #ffffff;
+}
+
+/* ===============================
+   El buscador y tablas crud
+   ===============================*/
+.barra-busqueda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 1.1rem;
+}
+
+.barra-busqueda h3 {
+    margin-bottom: 0;
+}
+
+.grupo-buscar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.grupo-buscar input {
+    padding: 7px 12px;
+    border: 1px solid #d5dde7;
+    border-radius: 8px;
+    min-width: 210px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 0.82rem;
+}
+
+.grupo-buscar input::placeholder {
+    color: #94a3b8;
+}
+
+.grupo-buscar input:focus {
+    outline: none;
+    border-color: #1e3552;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+thead th {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid #cbd5e1;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+.tabla-vacia {
+    text-align: center;
+    color: #94a3b8;
+    font-style: italic;
+    padding: 24px 14px;
+    border-bottom: none;
+}
+
+/* =========================================
+   Mensajes de validacion JS
+   ========================================= */
+.btn-biblio {
+    cursor: pointer;
+}
+
+.mensaje-validacion {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.mensaje-error-js {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+    border: 1px solid #f8b4b4;
+}
+
+.mensaje-exito-js {
+    background-color: #def7ec;
+    color: #03543f;
+    border: 1px solid #84e1bc;
+}
