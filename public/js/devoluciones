@@ -6,69 +6,52 @@ const inputMulta = document.getElementById("monto_multa");
 const inputObservaciones = document.getElementById("observaciones");
 const mensajeConfirmacion = document.getElementById("mensaje-confirmacion");
 
-const errorPrestamo = document.getElementById("error-prestamo");
-const errorFecha = document.getElementById("error-fecha");
-const errorDias = document.getElementById("error-dias");
-const errorMulta = document.getElementById("error-multa");
-const errorObservaciones = document.getElementById("error-observaciones");
+const errores = {
+  prestamo: { campo: selectPrestamo, msg: document.getElementById("error-prestamo") },
+  fecha: { campo: inputFecha, msg: document.getElementById("error-fecha") },
+  dias: { campo: inputDias, msg: document.getElementById("error-dias") },
+  multa: { campo: inputMulta, msg: document.getElementById("error-multa") },
+  observaciones: { campo: inputObservaciones, msg: document.getElementById("error-observaciones") }
+};
 
 const regexEntero = /^\d+$/;
 const regexMonto = /^\d+(\.\d{1,2})?$/;
 const regexTexto = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s.,-]+$/;
 
 function cargarOpcionesPrestamo() {
-  if (!selectPrestamo || selectPrestamo.options.length > 1) {
-    return;
-  }
+  if (!selectPrestamo || selectPrestamo.options.length > 1) return;
 
-  const opciones = [
-    { valor: "PR-001", texto: "PR-001" },
-    { valor: "PR-002", texto: "PR-002" }
-  ];
-
-  opciones.forEach((item) => {
+  ["PR-001", "PR-002"].forEach((codigo) => {
     const option = document.createElement("option");
-    option.value = item.valor;
-    option.textContent = item.texto;
+    option.value = codigo;
+    option.textContent = codigo;
     selectPrestamo.appendChild(option);
   });
 }
 
-function marcarError(campo, elementoError, mensaje) {
-  campo.classList.add("campo-invalido");
-  elementoError.textContent = mensaje;
+function setEstadoCampo(ref, mensajeError = "") {
+  const hayError = mensajeError !== "";
+  ref.campo.classList.toggle("campo-invalido", hayError);
+  ref.msg.textContent = mensajeError;
+  return !hayError;
 }
 
-function limpiarError(campo, elementoError) {
-  campo.classList.remove("campo-invalido");
-  elementoError.textContent = "";
-}
-
-function ocultarConfirmacion() {
-  mensajeConfirmacion.textContent = "";
-  mensajeConfirmacion.style.display = "none";
-}
-
-function mostrarConfirmacion(texto) {
+function setConfirmacion(texto = "") {
   mensajeConfirmacion.textContent = texto;
-  mensajeConfirmacion.style.display = "block";
+  mensajeConfirmacion.style.display = texto ? "block" : "none";
 }
 
 function validarPrestamo() {
-  const valor = selectPrestamo.value.trim();
-  if (valor === "") {
-    marcarError(selectPrestamo, errorPrestamo, "Debe seleccionar un préstamo.");
-    return false;
+  if (selectPrestamo.value.trim() === "") {
+    return setEstadoCampo(errores.prestamo, "Debe seleccionar un préstamo.");
   }
-  limpiarError(selectPrestamo, errorPrestamo);
-  return true;
+  return setEstadoCampo(errores.prestamo);
 }
 
 function validarFechaDevolucion() {
   const valor = inputFecha.value.trim();
-  if (valor === "") {
-    marcarError(inputFecha, errorFecha, "Debe ingresar la fecha de devolución.");
-    return false;
+  if (!valor) {
+    return setEstadoCampo(errores.fecha, "Debe ingresar la fecha de devolución.");
   }
 
   const fechaIngresada = new Date(`${valor}T00:00:00`);
@@ -76,147 +59,115 @@ function validarFechaDevolucion() {
   hoy.setHours(0, 0, 0, 0);
 
   if (Number.isNaN(fechaIngresada.getTime())) {
-    marcarError(inputFecha, errorFecha, "Ingrese una fecha válida.");
-    return false;
+    return setEstadoCampo(errores.fecha, "Ingrese una fecha válida.");
   }
 
   if (fechaIngresada > hoy) {
-    marcarError(inputFecha, errorFecha, "La fecha de devolución no puede ser futura.");
-    return false;
+    return setEstadoCampo(errores.fecha, "La fecha de devolución no puede ser futura.");
   }
 
-  limpiarError(inputFecha, errorFecha);
-  return true;
+  return setEstadoCampo(errores.fecha);
 }
 
 function validarDiasRetraso() {
   const valor = inputDias.value.trim();
-  if (valor === "") {
-    marcarError(inputDias, errorDias, "Ingrese los días de retraso (0 si no hay retraso).");
-    return false;
+  if (!valor) {
+    return setEstadoCampo(errores.dias, "Ingrese los días de retraso (0 si no hay retraso).");
   }
-
   if (!regexEntero.test(valor)) {
-    marcarError(inputDias, errorDias, "Los días de retraso deben ser un número entero mayor o igual a 0.");
-    return false;
+    return setEstadoCampo(errores.dias, "Los días de retraso deben ser un número entero mayor o igual a 0.");
   }
-
-  limpiarError(inputDias, errorDias);
-  return true;
+  return setEstadoCampo(errores.dias);
 }
 
 function validarMontoMulta() {
   const valor = inputMulta.value.trim();
-  if (valor === "") {
-    marcarError(inputMulta, errorMulta, "Ingrese el monto de la multa (0 si no aplica).");
-    return false;
+  if (!valor) {
+    return setEstadoCampo(errores.multa, "Ingrese el monto de la multa (0 si no aplica).");
   }
-
   if (!regexMonto.test(valor)) {
-    marcarError(inputMulta, errorMulta, "Ingrese un monto válido mayor o igual a 0 (máximo 2 decimales).");
-    return false;
+    return setEstadoCampo(errores.multa, "Ingrese un monto válido mayor o igual a 0 (máximo 2 decimales).");
   }
 
+  const diasTexto = inputDias.value.trim();
+  const diasNumericos = regexEntero.test(diasTexto) ? parseInt(diasTexto, 10) : 0;
   const montoNumerico = parseFloat(valor);
-  const diasValidos = regexEntero.test(inputDias.value.trim());
-  const diasNumericos = diasValidos ? parseInt(inputDias.value.trim(), 10) : 0;
 
   if (diasNumericos > 0 && montoNumerico <= 0) {
-    marcarError(inputMulta, errorMulta, "Si existen días de retraso, el monto de multa debe ser mayor a 0.");
-    return false;
+    return setEstadoCampo(errores.multa, "Si existen días de retraso, el monto de multa debe ser mayor a 0.");
   }
 
-  limpiarError(inputMulta, errorMulta);
-  return true;
+  return setEstadoCampo(errores.multa);
 }
 
 function validarObservaciones() {
   const valor = inputObservaciones.value.trim();
-  if (valor === "") {
-    limpiarError(inputObservaciones, errorObservaciones);
-    return true;
-  }
+  if (!valor) return setEstadoCampo(errores.observaciones);
 
   if (valor.length > 150) {
-    marcarError(inputObservaciones, errorObservaciones, "Las observaciones no deben superar los 150 caracteres.");
-    return false;
+    return setEstadoCampo(errores.observaciones, "Las observaciones no deben superar los 150 caracteres.");
   }
-
   if (!regexTexto.test(valor)) {
-    marcarError(inputObservaciones, errorObservaciones, "Las observaciones contienen caracteres no permitidos.");
-    return false;
+    return setEstadoCampo(errores.observaciones, "Las observaciones contienen caracteres no permitidos.");
   }
 
-  limpiarError(inputObservaciones, errorObservaciones);
-  return true;
+  return setEstadoCampo(errores.observaciones);
 }
 
-function validarFormularioCompleto() {
-  const esPrestamoValido = validarPrestamo();
-  const esFechaValida = validarFechaDevolucion();
-  const esDiasValido = validarDiasRetraso();
-  const esMultaValida = validarMontoMulta();
-  const esObservacionValida = validarObservaciones();
-
-  return (
-    esPrestamoValido &&
-    esFechaValida &&
-    esDiasValido &&
-    esMultaValida &&
-    esObservacionValida
-  );
+function validarTodo() {
+  const resultados = [
+    validarPrestamo(),
+    validarFechaDevolucion(),
+    validarDiasRetraso(),
+    validarMontoMulta(),
+    validarObservaciones()
+  ];
+  return resultados.every(Boolean);
 }
 
 cargarOpcionesPrestamo();
 
 selectPrestamo.addEventListener("change", () => {
-  ocultarConfirmacion();
+  setConfirmacion();
   validarPrestamo();
 });
 
 inputFecha.addEventListener("change", () => {
-  ocultarConfirmacion();
+  setConfirmacion();
   validarFechaDevolucion();
 });
 
 inputDias.addEventListener("input", () => {
-  ocultarConfirmacion();
+  setConfirmacion();
   validarDiasRetraso();
-  if (inputMulta.value.trim() !== "") {
-    validarMontoMulta();
-  }
+  if (inputMulta.value.trim() !== "") validarMontoMulta();
 });
 
 inputMulta.addEventListener("input", () => {
-  ocultarConfirmacion();
+  setConfirmacion();
   validarMontoMulta();
 });
 
 inputObservaciones.addEventListener("input", () => {
-  ocultarConfirmacion();
+  setConfirmacion();
   validarObservaciones();
 });
 
-formDevolucion.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  ocultarConfirmacion();
+formDevolucion.addEventListener("submit", (e) => {
+  e.preventDefault();
+  setConfirmacion();
 
-  if (!validarFormularioCompleto()) {
-    return;
-  }
+  if (!validarTodo()) return;
 
-  mostrarConfirmacion(
-    `Devolución validada correctamente para el préstamo ${selectPrestamo.value} con multa de $${parseFloat(inputMulta.value.trim()).toFixed(2)}.`
+  const montoFormateado = parseFloat(inputMulta.value.trim()).toFixed(2);
+  setConfirmacion(
+    `Devolución validada correctamente para el préstamo ${selectPrestamo.value} con multa de $${montoFormateado}.`
   );
 });
 
 formDevolucion.addEventListener("reset", () => {
   setTimeout(() => {
-    limpiarError(selectPrestamo, errorPrestamo);
-    limpiarError(inputFecha, errorFecha);
-    limpiarError(inputDias, errorDias);
-    limpiarError(inputMulta, errorMulta);
-    limpiarError(inputObservaciones, errorObservaciones);
-    ocultarConfirmacion();
+    Object.values(errores).forEach((ref) => setEstadoCampo(ref));
+    setConfirmacion();
   }, 0);
 });
