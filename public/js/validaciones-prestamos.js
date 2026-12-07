@@ -1,25 +1,25 @@
-// prestamo-nuevo.js - Validación del formulario "Nuevo préstamo" (módulo Préstamos)
+// validaciones-prestamos.js - Validación de Nuevo préstamo
 
-// Reglas de la biblioteca
-const DIAS_POR_DEFECTO = 14;   // plazo normal del préstamo
-const DIAS_MAXIMOS = 30;       // plazo máximo permitido
-const MAX_OBSERVACION = 200;   // caracteres máximos en observaciones
+// Reglas
+const DIAS_POR_DEFECTO = 14;
+const DIAS_MAXIMOS = 30;
+const MAX_OBSERVACION = 200;
 
-// Solo letras, números, espacios y signos de puntuación comunes
+// Letras, números y signos de puntuación
 const regexObservacion = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9\s.,;:()¿?¡!\-]*$/;
 
 const formulario = document.getElementById("formPrestamo");
 
-// Al abrir la página: fecha de préstamo = hoy y fecha límite = hoy + 14 días
+// Fechas por defecto
 const hoy = new Date();
 document.getElementById("fecha_prestamo").value = fechaATexto(hoy);
 document.getElementById("fecha_limite").value = fechaATexto(sumarDias(hoy, DIAS_POR_DEFECTO));
 
 formulario.addEventListener("submit", function (event) {
 
-    event.preventDefault(); // Evita el envío del formulario
+    event.preventDefault();
 
-    // Obtener los campos
+    // Campos
     const usuario = document.getElementById("usuario");
     const libro = document.getElementById("libro");
     const fechaPrestamo = document.getElementById("fecha_prestamo");
@@ -35,7 +35,7 @@ formulario.addEventListener("submit", function (event) {
         errores.push("Seleccione el usuario que se lleva el libro.");
         marcarError(usuario);
     }
-    // 2. Regla de negocio: no se presta a usuarios desactivados
+    // 2. Usuario activo
     else if (usuario.options[usuario.selectedIndex].getAttribute("data-estado") === "desactivado") {
         errores.push("El usuario seleccionado está desactivado y no puede pedir préstamos.");
         marcarError(usuario);
@@ -46,13 +46,13 @@ formulario.addEventListener("submit", function (event) {
         errores.push("Seleccione el libro que se va a prestar.");
         marcarError(libro);
     }
-    // 4. Regla de negocio: el libro debe tener ejemplares disponibles
+    // 4. Libro con ejemplares
     else if (parseInt(libro.options[libro.selectedIndex].getAttribute("data-disponibles")) <= 0) {
         errores.push("El libro seleccionado no tiene ejemplares disponibles.");
         marcarError(libro);
     }
 
-    // 5. Fecha de préstamo obligatoria y no anterior a hoy
+    // 5. Fecha de préstamo
     if (fechaPrestamo.value === "") {
         errores.push("Ingrese la fecha de préstamo.");
         marcarError(fechaPrestamo);
@@ -61,7 +61,7 @@ formulario.addEventListener("submit", function (event) {
         marcarError(fechaPrestamo);
     }
 
-    // 6. Fecha límite obligatoria, posterior al préstamo y máximo 30 días
+    // 6. Fecha límite
     if (fechaLimite.value === "") {
         errores.push("Ingrese la fecha límite de entrega.");
         marcarError(fechaLimite);
@@ -77,7 +77,7 @@ formulario.addEventListener("submit", function (event) {
         }
     }
 
-    // 7. Observaciones (opcional): máximo 200 caracteres y sin caracteres especiales
+    // 7. Observaciones
     const texto = observacion.value.trim();
     if (texto.length > MAX_OBSERVACION) {
         errores.push("Las observaciones no pueden pasar de " + MAX_OBSERVACION + " caracteres (tiene " + texto.length + ").");
@@ -87,38 +87,38 @@ formulario.addEventListener("submit", function (event) {
         marcarError(observacion);
     }
 
-    // Si hay errores, se muestran y no se registra el préstamo
+    // Con errores no se registra
     if (errores.length > 0) {
         mostrarMensaje("<strong>No se puede registrar el préstamo:</strong><ul><li>" + errores.join("</li><li>") + "</li></ul>", "peligro");
         return;
     }
 
-    // Todo correcto
+    // Registro correcto
     const nombreUsuario = usuario.options[usuario.selectedIndex].text.split(" · ")[0];
     const nombreLibro = libro.options[libro.selectedIndex].text.split(" · ")[0];
 
     mostrarMensaje("<strong>Préstamo registrado correctamente.</strong> " + nombreLibro + " para " + nombreUsuario +
         ", hasta el " + formatoFecha(fechaLimite.value) + ". Volviendo al listado...", "exito");
 
-    // Después de 3 segundos regresa al listado de préstamos
+    // Vuelve al listado en 3 segundos
     setTimeout(function () {
         formulario.submit();
     }, 3000);
 });
 
-// Muestra el mensaje con el estilo de alerta del módulo (peligro o exito)
+// Muestra el mensaje
 function mostrarMensaje(mensaje, tipo) {
     const mensajeDiv = document.getElementById("mensaje");
     mensajeDiv.innerHTML = mensaje;
     mensajeDiv.className = "alerta alerta-" + tipo;
 }
 
-// Pone el borde rojo al campo con error
+// Marca el campo en rojo
 function marcarError(campo) {
     campo.classList.add("campo-error");
 }
 
-// Quita los bordes rojos y el mensaje anterior
+// Limpia los errores
 function limpiarErrores() {
     const campos = document.querySelectorAll(".campo-error");
     campos.forEach(function (campo) {
@@ -128,7 +128,7 @@ function limpiarErrores() {
     document.getElementById("mensaje").innerHTML = "";
 }
 
-// Convierte una fecha a texto "aaaa-mm-dd" (el formato del input date)
+// Fecha a texto aaaa-mm-dd
 function fechaATexto(fecha) {
     const mes = String(fecha.getMonth() + 1).padStart(2, "0");
     const dia = String(fecha.getDate()).padStart(2, "0");
@@ -142,13 +142,13 @@ function sumarDias(fecha, dias) {
     return nueva;
 }
 
-// Días que hay entre dos fechas "aaaa-mm-dd"
+// Días entre dos fechas
 function diasEntre(inicio, fin) {
     const unDia = 1000 * 60 * 60 * 24;
     return Math.round((new Date(fin) - new Date(inicio)) / unDia);
 }
 
-// Cambia "aaaa-mm-dd" a "dd/mm/aaaa"
+// aaaa-mm-dd a dd/mm/aaaa
 function formatoFecha(texto) {
     const partes = texto.split("-");
     return partes[2] + "/" + partes[1] + "/" + partes[0];
