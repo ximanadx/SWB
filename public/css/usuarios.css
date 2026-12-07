@@ -1,4 +1,6 @@
-/* ---------- General ---------- */
+/* ===============================
+   Estilo general del modulo
+   ================================*/
 * {
     margin: 0;
     padding: 0;
@@ -7,37 +9,56 @@
 }
 
 body {
-    background-color: #f4f7fc;
-    color: #1e3347;
+    background-color: #f5f7fa;
+    color: #1e293b;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
-/* ---------- Barra de navegacion---------- */
+/* ==============================
+   La barra de navegacion
+   ==============================*/
 .navbar {
-    background-color: #0b1a2e;
-    padding: 0.8rem 2rem;
+    background-color: #091627;
     color: #ffffff;
+    padding: 0.6rem 0rem 0.6rem 0.25rem;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 1);
+    align-items: center;
+    flex-wrap: wrap;
+    border-radius: 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 1);
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    margin-left: 0;
+}
+
+.navbar .logo i {
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1;
 }
 
 .navbar .logo h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.40rem;
+    font-weight: 500;
     color: #ffffff;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
     margin: 0;
 }
 
 .navbar .menu {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     align-items: center;
 }
@@ -45,75 +66,78 @@ body {
 .navbar .menu a {
     color: #e2e8f0;
     text-decoration: none;
-    padding: 8px 16px;
-    border-radius: 30px;
-    font-size: 0.92rem;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
     transition: 0.2s;
 }
 
 .navbar .menu a:hover,
 .navbar .menu a.activo {
-    background-color: #1f3a57;
+    background-color: #344254;
     color: #ffffff;
-    font-weight: bold;
 }
 
 .navbar .menu a.btn-salir {
-    background-color: #5a6778;
-    color: #ffffff;
-    margin-left: 8px;
+    background-color: #3a4758;
+    color: #f8fafc;
+    margin-left: 7px;
+    width: 46px;
+    height: 35px;
+    padding: 0;
+    border-radius: 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1 rem;
 }
 
 .navbar .menu a.btn-salir:hover {
-    background-color: #434e5c;
+    background-color: #4b5a6e;
     color: #ffffff;
 }
-
-/* ---------- Contenido y pie ---------- */
+/* =========================================
+   El contenedor y cabecera del modulo
+   ========================================= */
 .contenedor {
-    max-width: 1200px;
+    max-width: 1140px;
     width: 100%;
-    margin: 2rem auto;
+    margin: 1rem auto 2rem auto;
     padding: 0 1.5rem;
     flex: 1;
 }
 
-.migas {
-    font-size: 14px;
-    color: #6c7a89;
-    margin-bottom: 12px;
+.ruta-migas {
+    font-size: 0.72rem;
+    color: #8b95a5;
+    margin-bottom: 0.85rem;
 }
 
 .cabecera-modulo {
     background-color: #ffffff;
-    padding: 1.6rem 2.2rem;
-    border-radius: 28px;
-    box-shadow: 0 8px 24px rgba(0, 20, 40, 0.06);
-    margin-bottom: 1.8rem;
+    border: 1px solid #e6ebf2;
+    padding: 1.5rem 2rem;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    margin-bottom: 1.35rem;
 }
 
 .cabecera-modulo h1 {
-    font-size: 1.85rem;
-    font-weight: 600;
-    color: #0b1a2e;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #0f172a;
     margin: 0;
 }
 
-.subtitulo {
-    color: #6c7a89;
-}
-
-.pie {
-    text-align: center;
-    padding: 15px;
-    font-size: 14px;
-    color: #6c7a89;
-    border-top: 1px solid #dde4ed;
-    background-color: #eef3f9;
+.cabecera-modulo p {
+    color: #64748b;
+    font-size: 0.88rem;
+    margin: 4px 0 0 0;
 }
 
 /* =========================================
-   el sistema de tabs
+   El sistema de tabs
    ========================================= */
 .tabs-contenedor input[type="radio"] {
     display: none;
@@ -121,37 +145,39 @@ body {
 
 .tabs-botones {
     display: flex;
-    gap: 10px;
-    margin-bottom: -1px;
-    padding-left: 16px;
+    gap: 8px;
+    margin-bottom: 1rem;
+    align-items: center;
 }
 
 .tab-label {
-    padding: 11px 24px;
-    background-color: #eef3f9;
-    color: #1f3a57;
+    padding: 8px 16px;
+    background-color: transparent;
+    color: #475569;
     font-weight: 600;
-    border-radius: 18px 18px 0 0;
+    font-size: 0.86rem;
+    border-radius: 8px;
     cursor: pointer;
-    border: 1px solid #dde4ed;
-    border-bottom: none;
+    border: 1px solid transparent;
     transition: 0.2s;
 }
 
 .tab-label:hover {
-    background-color: #dce6f2;
+    background-color: #e2e8f0;
+    color: #0f172a;
 }
 
 .panel-tab {
     display: none;
 }
 
-/* Pestaña activa con el azul marino del dashboard */
 #tab-usuarios:checked ~ .tabs-botones label[for="tab-usuarios"],
 #tab-roles:checked ~ .tabs-botones label[for="tab-roles"] {
-    background-color: #ffffff;
-    color: #0b1a2e;
-    border-top: 3px solid #0b1a2e;
+    background-color: #eef2f6;
+    color: #0f172a;
+    border-color: transparent;
+    border-top: 3px solid #1e3a5f;
+    box-shadow: none;
 }
 
 #tab-usuarios:checked ~ .tabs-contenido #contenido-usuarios,
@@ -164,63 +190,60 @@ body {
    =========================== */
 .tarjeta {
     background-color: #ffffff;
-    border: 1px solid #eef3f9;
-    border-radius: 28px;
-    padding: 2rem 2.2rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 8px 24px rgba(0, 20, 40, 0.06);
+    border: 1px solid #e6ebf2;
+    border-radius: 14px;
+    padding: 1.65rem 2rem;
+    margin-bottom: 1.35rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
 .tarjeta h3 {
-    color: #0b1a2e;
-    margin-bottom: 1.2rem;
-    font-size: 1.2rem;
-    font-weight: 600;
-    border-bottom: 1px solid #eef3f9;
-    padding-bottom: 10px;
+    color: #0f172a;
+    margin-bottom: 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
 }
 
 .formulario-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.4rem;
+    grid-template-columns: repeat(4, minmax(170px, 200px));
+    gap: 1.15rem 3rem;
+    align-items: end;
 }
 
 .campo {
     display: flex;
     flex-direction: column;
+    max-width: 240px;
 }
 
 .campo label {
-    font-size: 0.9rem;
-    font-weight: 500;
-    margin-bottom: 6px;
-    color: #1e3347;
-    letter-spacing: 0.3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #162f50;
 }
-
 
 .campo input,
 .campo select {
+    padding: 8px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    color: #0f172a;
+    background-color: #ffffff;
     width: 100%;
-    padding: 10px 16px;
-    border: 1px solid #dde4ed;
-    border-radius: 60px;
-    font-size: 0.95rem;
-    background-color: #fafcff;
-    color: #333333;
-    transition: 0.2s;
+    box-sizing: border-box;
 }
 
 .campo input::placeholder {
-    color: #8a99ad;
+    color: #94a3b8;
 }
 
 .campo input:focus,
 .campo select:focus {
     outline: none;
-    border-color: #1f3a57;
-    background-color: #ffffff;
+    border-color: #1e3552;
 }
 
 /* =========================================
@@ -229,50 +252,51 @@ body {
 .acciones-form {
     grid-column: 1 / -1;
     display: flex;
-    gap: 12px;
-    margin-top: 8px;
+    gap: 10px;
+    margin-top: 6px;
     flex-wrap: wrap;
 }
 
 .btn-biblio {
     display: inline-block;
-    padding: 10px 22px;
-    border-radius: 30px;
+    padding: 7px 15px;
+    border-radius: 7px;
     text-decoration: none;
-    font-size: 0.92rem;
+    font-size: 0.82rem;
     font-weight: 600;
     text-align: center;
-    border: none;
+    border: 1px solid transparent;
     transition: 0.2s;
 }
 
 .btn-biblio-primario {
-    background-color: #0b1a2e;
+    background-color: #091627;
     color: #ffffff;
 }
 
 .btn-biblio-primario:hover {
-    background-color: #1f3a57;
+    background-color: #1e3552;
     color: #ffffff;
 }
 
 .btn-biblio-secundario {
-    background-color: #eef3f9;
-    color: #1f3a57;
+    background-color: #f8fafc;
+    color: #334155;
+    border-color: #cbd5e1;
 }
 
 .btn-biblio-secundario:hover {
-    background-color: #dce6f2;
-    color: #0b1a2e;
+    background-color: #e2e8f0;
+    color: #0f172a;
 }
 
 .btn-biblio-buscar {
-    background-color: #1f3a57;
+    background-color: #091627;
     color: #ffffff;
 }
 
 .btn-biblio-buscar:hover {
-    background-color: #0b1a2e;
+    background-color: #1e3552;
     color: #ffffff;
 }
 
@@ -285,62 +309,107 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 1.1rem;
 }
 
 .barra-busqueda h3 {
     margin-bottom: 0;
-    border-bottom: none;
-    padding-bottom: 0;
 }
 
 .grupo-buscar {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    align-items: center;
 }
 
 .grupo-buscar input {
-    padding: 9px 16px;
-    border: 1px solid #dde4ed;
-    border-radius: 60px;
-    min-width: 240px;
-    background-color: #fafcff;
+    padding: 7px 12px;
+    border: 1px solid #d5dde7;
+    border-radius: 8px;
+    min-width: 210px;
+    background-color: #ffffff;
     color: #333333;
-    font-size: 0.92rem;
+    font-size: 0.82rem;
+}
+
+.grupo-buscar input::placeholder {
+    color: #94a3b8;
 }
 
 .grupo-buscar input:focus {
     outline: none;
-    border-color: #1f3a57;
-    background-color: #ffffff;
+    border-color: #1e3552;
 }
 
 .tabla-responsive {
     overflow-x: auto;
 }
 
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.92rem;
+    font-size: 0.85rem;
+    letter-spacing: normal;
+    word-spacing: normal;
 }
 
-thead {
-    background-color: #eef3f9;
-    color: #0b1a2e;
-}
-
-th, td {
-    padding: 13px 16px;
+thead th {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
     text-align: left;
-    border-bottom: 1px solid #eef3f9;
-    color: #1e3347;
+    padding: 10px 14px;
+    border-bottom: 1px solid #cbd5e1;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    letter-spacing: normal;
+    word-spacing: normal;
 }
 
 .tabla-vacia {
     text-align: center;
-    color: #6c7a89;
+    color: #94a3b8;
     font-style: italic;
-    padding: 26px;
+    padding: 24px 14px;
+    border-bottom: none;
+}
+
+/* =========================================
+   Mensajes de validacion JS
+   ========================================= */
+.btn-biblio {
+    cursor: pointer;
+}
+
+.mensaje-validacion {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.mensaje-error-js {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+    border: 1px solid #f8b4b4;
+}
+
+.mensaje-exito-js {
+    background-color: #def7ec;
+    color: #03543f;
+    border: 1px solid #84e1bc;
 }

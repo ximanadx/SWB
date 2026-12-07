@@ -1,20 +1,23 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../public/css/usuarios.css">
+    <title>Usuarios y Roles - Sistema de Biblioteca</title>
+    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-    <title>Usuarios | SWB (Library management System)</title>
+    <!-- Ruta para el repositorio (en prueba local usa href="css/usuarios.css") -->
+    <link rel="stylesheet" href="../public/css/usuarios.css">
 </head>
+<body>
 
-<body class="modulo-usuarios">
-
-    <!-- Encabezado y la navegacion  -->
+  <!-- Encabezado y navegación superior -->
     <header class="navbar">
         <div class="logo">
-            <h2> <i class="fas fa-book-open"> </i>SWB </h2>
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            <h2>SWB</h2>
         </div>
         <nav class="menu">
             <a href="dashboard.html">Inicio</a>
@@ -23,20 +26,22 @@
             <a href="prestamos.html">Préstamos</a>
             <a href="devoluciones.html">Devoluciones</a>
             <a href="reportes.html">Reportes</a>
-            <a href="login.html" class="btn-salir"><i class="fas fa-sign-out-alt"></i></a>
+            <a href="login.html" class="btn-salir" title="Cerrar Sesión" aria-label="Cerrar Sesión">
+                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            </a>
         </nav>
     </header>
 
-    <!-- el main -->
+    <!-- Contenedor principal -->
     <main class="contenedor">
-        <p class="migas">Usuarios y Roles &rsaquo; Gestion de Usuarios </p>
+        <div class="ruta-migas">Usuarios y Roles > Gestion de Usuarios</div>
 
         <section class="cabecera-modulo">
             <h1>Módulo de Usuarios y Autenticación</h1>
-            <p class="subtitulo">Administración de cuentas del sistema y asignación de permisos por rol.</p>
+            <p>Administración de cuentas del sistema y asignación de permisos por rol.</p>
         </section>
 
-        <!-- el sistema de tabs-->
+        <!-- Sistema de tabs sin JavaScript -->
         <div class="tabs-contenedor">
             <input type="radio" name="tabs-modulo" id="tab-usuarios" checked>
             <input type="radio" name="tabs-modulo" id="tab-roles">
@@ -48,17 +53,16 @@
 
             <div class="tabs-contenido">
 
-                <!-- ================= Primera pestaña de usuarios ================= -->
+                <!-- ================= Primera pestaña: Usuarios ================= -->
                 <div id="contenido-usuarios" class="panel-tab">
-                    
-                    <!-- Formulario de registro y la edición del usuario -->
+
+                    <!-- Formulario de registro y edición de usuario -->
                     <div class="tarjeta">
                         <h3>Registrar / Editar Usuario</h3>
-                        <form action="#" method="post" class="formulario-grid">
+                        <form id="formUsuario" action="#" method="post" class="formulario-grid" novalidate>
                             <div class="campo">
                                 <label for="cedula">Cédula:</label>
-                                <input type="text" id="cedula" name="cedula" placeholder="Ej. 0912345678">
-                            </div>
+                           <input type="text" id="cedula" name="cedula" maxlength="10" placeholder="Ej. 0912345678" oninput="this.value = this.value.replace(/[^0-9]/g, '');">                            </div>
 
                             <div class="campo">
                                 <label for="nombres">Nombres Completos:</label>
@@ -72,8 +76,7 @@
 
                             <div class="campo">
                                 <label for="telefono">Teléfono:</label>
-                                <input type="tel" id="telefono" name="telefono" placeholder="Ej. 0998765432">
-                            </div>
+                            <input type="tel" id="telefono" name="telefono" maxlength="10" placeholder="Ej. 0998765432" oninput="this.value = this.value.replace(/[^0-9]/g, '');">                            </div>
 
                             <div class="campo">
                                 <label for="rol">Rol Asignado:</label>
@@ -88,19 +91,21 @@
                             <div class="campo">
                                 <label for="estado">Estado:</label>
                                 <select id="estado" name="estado">
+                                    <option value="">Seleccione un estado...</option>
                                     <option value="activo">Activo</option>
                                     <option value="inactivo">Desactivado</option>
                                 </select>
                             </div>
 
                             <div class="acciones-form">
-                                <a href="#tabla-usuarios" class="btn-biblio btn-biblio-primario">Guardar Usuario</a>
-                                <a href="usuarios.html" class="btn-biblio btn-biblio-secundario">Limpiar Campos</a>
+                                <button type="submit" class="btn-biblio btn-biblio-primario">Guardar Usuario</button>
+                                <button type="reset" class="btn-biblio btn-biblio-secundario">Limpiar Campos</button>
                             </div>
                         </form>
+                        <div id="mensajeUsuario"></div>
                     </div>
 
-                    <!-- el buscador y la tabla de Listado de usuarios -->
+                    <!-- Buscador y tabla de listado de usuarios -->
                     <div class="tarjeta" id="tabla-usuarios">
                         <div class="barra-busqueda">
                             <h3>Listado de Usuarios</h3>
@@ -123,7 +128,6 @@
                                         <th>Acciones</th>
                                     </tr>
                                 </thead>
-
                                 <tbody>
                                     <tr>
                                         <td colspan="7" class="tabla-vacia">
@@ -131,21 +135,19 @@
                                         </td>
                                     </tr>
                                 </tbody>
-
                             </table>
-                            
                         </div>
                     </div>
 
                 </div>
 
-                <!-- ================= segunda pestaña: roles ================= -->
+                <!-- ================= Segunda pestaña: Roles ================= -->
                 <div id="contenido-roles" class="panel-tab">
-                    
+
                     <!-- Formulario de Rol -->
                     <div class="tarjeta">
                         <h3>Configuración de Roles</h3>
-                        <form action="#" method="post" class="formulario-grid">
+                        <form id="formRol" action="#" method="post" class="formulario-grid" novalidate>
                             <div class="campo">
                                 <label for="nombre-rol">Nombre del Rol:</label>
                                 <input type="text" id="nombre-rol" name="nombre_rol" placeholder="Ej. Bibliotecario">
@@ -157,10 +159,11 @@
                             </div>
 
                             <div class="acciones-form">
-                                <a href="#tabla-roles" class="btn-biblio btn-biblio-primario">Guardar Rol</a>
-                                <a href="usuarios.html" class="btn-biblio btn-biblio-secundario">Cancelar</a>
+                                <button type="submit" class="btn-biblio btn-biblio-primario">Guardar Rol</button>
+                                <button type="reset" class="btn-biblio btn-biblio-secundario">Cancelar</button>
                             </div>
                         </form>
+                        <div id="mensajeRol"></div>
                     </div>
 
                     <!-- Tabla de Roles -->
@@ -177,7 +180,6 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    
                                     <tr>
                                         <td colspan="4" class="tabla-vacia">
                                             Estructura lista para listar, editar o eliminar roles desde la base de datos.
@@ -194,10 +196,8 @@
         </div>
     </main>
 
-    <!-- Pie de página -->
-  <footer class="pie">
-    Biblioteca &copy; 2026 · Módulo de Préstamos
-  </footer>
-
+    <script src="public/js/validaciones-usuarios.js"></script>
 </body>
 </html>
+
+ 
