@@ -1,5 +1,3 @@
-// validaciones-prestamos.js - Validación de Nuevo préstamo
-
 // Reglas
 const DIAS_POR_DEFECTO = 14;
 const DIAS_MAXIMOS = 30;
