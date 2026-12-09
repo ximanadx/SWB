@@ -50,40 +50,40 @@
         <div id="contenido-devoluciones" class="panel-tab">
           <div class="tarjeta">
             <h3>Registrar devolución</h3>
-            <form id="form-devolucion" class="formulario-grid" action="#" method="get">
+            <form id="form-devolucion" class="formulario-grid" action="#" method="get" novalidate>
               <div class="campo">
                 <label for="prestamo">Préstamo</label>
                 <select id="prestamo" name="prestamo">
                   <option value="">Seleccionar</option>
                 </select>
-                <small class="mensaje-error" id="error-prestamo"></small>
+                <small id="error-prestamo" class="mensaje-error" aria-live="polite"></small>
               </div>
 
               <div class="campo">
                 <label for="fecha_devolucion">Fecha de devolución</label>
                 <input type="date" id="fecha_devolucion" name="fecha_devolucion">
-                <small class="mensaje-error" id="error-fecha"></small>
+                <small id="error-fecha" class="mensaje-error" aria-live="polite"></small>
               </div>
 
               <div class="campo">
                 <label for="dias_retraso">Días de retraso</label>
                 <input type="text" id="dias_retraso" name="dias_retraso">
-                <small class="mensaje-error" id="error-dias"></small>
+                <small id="error-dias" class="mensaje-error" aria-live="polite"></small>
               </div>
 
               <div class="campo">
                 <label for="monto_multa">Multa</label>
                 <input type="text" id="monto_multa" name="monto_multa">
-                <small class="mensaje-error" id="error-multa"></small>
+                <small id="error-multa" class="mensaje-error" aria-live="polite"></small>
               </div>
 
               <div class="campo">
                 <label for="observaciones">Observaciones</label>
                 <input type="text" id="observaciones" name="observaciones">
-                <small class="mensaje-error" id="error-observaciones"></small>
+                <small id="error-observaciones" class="mensaje-error" aria-live="polite"></small>
               </div>
 
-              <div id="mensaje-confirmacion" class="mensaje-exito"></div>
+              <div id="mensaje-confirmacion" class="mensaje-exito" role="status" aria-live="polite"></div>
 
               <div class="acciones-form">
                 <button type="submit" class="btn-biblio btn-biblio-primario">Registrar</button>
