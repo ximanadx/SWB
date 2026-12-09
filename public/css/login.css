@@ -104,7 +104,6 @@ body{
     transform: translateX(0);
 }
 
-/*Bienvenida*/
 .contenedorBienvenida{
     position: absolute;
     width: 50%;
@@ -167,4 +166,31 @@ body{
 
 .contenedor.toggle .bienvenida-signup{
     transform: translateX(-100%);
+}
+
+/* Mensajes de validación */
+.mensaje-error,
+.mensaje-exito {
+    width: 300px;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.mensaje-error {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+    border: 1px solid #f8b4b4;
+}
+
+.mensaje-exito {
+    background-color: #def7ec;
+    color: #03543f;
+    border: 1px solid #84e1bc;
+}
+
+.contenedorInput.campo-error {
+    border: 2px solid #b3261e;
+    background-color: #fdf3f2;
 }
